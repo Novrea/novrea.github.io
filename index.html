@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nevarisse | Düğün & Etkinlik Tasarımları</title>
+  <meta name="description" content="Düğün, nişan, kına, doğum günü, baby shower ve özel günler için zarif dijital tasarımlar.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+    :root{
+      --cream:#f5eee5;
+      --cream2:#eee3d7;
+      --paper:#fffdf9;
+      --text:#33281f;
+      --muted:#76695d;
+      --gold:#a88a65;
+      --gold2:#c7ad8c;
+      --line:#e6dbce;
+      --soft:#f3ece4;
+      --dark:#33281f;
+      --shadow:0 10px 28px rgba(67,49,35,.10);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:140px}
+    section[id], .shop[id]{scroll-margin-top:140px}
+    body{
+      background:#fff;
+      color:var(--text);
+      font-family:"Montserrat",Arial,sans-serif;
+      line-height:1.5;
+    }
+    a{text-decoration:none;color:inherit}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    :focus-visible{outline:3px solid rgba(168,138,101,.65);outline-offset:3px}
+
+    /* ÜST BİLGİ BAR */
+    .topbar{
+      height:36px;
+      background:var(--cream2);
+      display:flex;
+      align-items:center;
+      justify-content:space-around;
+      padding:0 5%;
+      font-size:10px;
+      color:#4d4238;
+    }
+    .topbar span{display:flex;align-items:center;gap:7px}
+    .topbar b{color:var(--gold);font-size:15px}
+
+    /* HEADER */
+    header{
+      background:rgba(255,255,255,.97);
+      border-bottom:1px solid #eee5dc;
+      position:sticky;
+      top:0;
+      z-index:40;
+    }
+    .nav{
+      min-height:96px;
+      padding:0 4%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:25px;
+    }
+    .brand{
+      font-family:"Cormorant Garamond",serif;
+      font-size:37px;
+      letter-spacing:7px;
+      line-height:.85;
+      white-space:nowrap;
+    }
+    .brand small{
+      display:block;
+      text-align:center;
+      font:9px "Montserrat",Arial,sans-serif;
+      letter-spacing:3px;
+      margin-top:12px;
+      color:#65584c;
+    }
+    nav{
+      display:flex;
+      align-items:center;
+      gap:29px;
+      font-size:12px;
+      font-weight:500;
+      white-space:nowrap;
+    }
+    nav a{transition:.2s}
+    nav a:hover{color:var(--gold)}
+
+    .header-actions{display:flex;align-items:center;gap:18px}
+    .header-icon{
+      border:0;background:transparent;color:var(--text);
+      font-size:23px;line-height:1;position:relative;
+    }
+    .cart-btn{
+      border:0;background:transparent;font-size:24px;position:relative;
+    }
+    .badge{
+      position:absolute;
+      right:-7px;top:-6px;
+      width:17px;height:17px;border-radius:50%;
+      background:var(--dark);color:#fff;
+      font:9px Arial,sans-serif;
+      display:grid;place-items:center;
+    }
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns:42% 58%;
+      min-height:365px;
+      background:var(--cream);
+    }
+    .hero-copy{
+      padding:55px 8%;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .eyebrow{
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:3px;
+      font-size:10px;
+      font-weight:600;
+      margin-bottom:13px;
+    }
+    .hero h1{
+      font:500 clamp(45px,4.5vw,65px)/.92 "Cormorant Garamond",serif;
+      letter-spacing:.5px;
+    }
+    .hero h1 em{font-style:italic;font-weight:400}
+    .gold-line{
+      width:76px;height:1px;background:var(--gold);
+      margin:20px 0;
+    }
+    .hero p{
+      font:18px/1.5 "Cormorant Garamond",serif;
+      max-width:430px;
+      color:#4f4236;
+    }
+    .hero-button{
+      width:max-content;
+      margin-top:22px;
+      padding:13px 23px;
+      background:var(--dark);
+      color:#fff;
+      border:0;
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+    .hero-button:hover{background:var(--gold)}
+
+    .hero-art{
+      min-height:365px;
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 78% 18%,rgba(255,255,255,.85),transparent 18%),
+        radial-gradient(circle at 17% 45%,rgba(255,255,255,.55),transparent 15%),
+        linear-gradient(135deg,#e4d5c3,#f5ede2 48%,#ddd0be);
+    }
+    .hero-ribbon{
+      position:absolute;
+      width:620px;height:18px;
+      background:rgba(255,250,243,.82);
+      left:-100px;top:235px;
+      transform:rotate(23deg);
+      box-shadow:0 3px 12px rgba(76,56,38,.08);
+    }
+    .hero-card-shadow{
+      position:absolute;
+      width:245px;height:315px;
+      background:#fffaf4;
+      left:30%;top:26px;
+      transform:rotate(-4deg);
+      box-shadow:0 12px 30px rgba(69,51,37,.15);
+    }
+    .hero-invite{
+      position:absolute;
+      width:218px;height:290px;
+      left:34%;top:38px;
+      z-index:2;
+      background:#fffdf8;
+      border:1px solid #bba58a;
+      padding:35px 24px;
+      text-align:center;
+      transform:rotate(-4deg);
+      box-shadow:0 15px 30px rgba(67,49,35,.12);
+    }
+    .hero-invite:before,.hero-invite:after{
+      content:"❦";position:absolute;color:var(--gold);font-size:24px
+    }
+    .hero-invite:before{left:9px;top:7px}
+    .hero-invite:after{right:9px;bottom:7px;transform:rotate(180deg)}
+    .hero-invite small{font-size:8px;letter-spacing:3px}
+    .hero-invite h2{
+      font:500 30px/1.05 "Cormorant Garamond",serif;
+      margin:17px 0 10px;
+    }
+    .hero-invite p{font:12px/1.7 "Cormorant Garamond",serif}
+    .flower{
+      position:absolute;
+      color:#b7aa8d;
+      opacity:.7;
+      font-size:75px;
+      z-index:3;
+    }
+    .flower.one{left:8%;top:28px}
+    .flower.two{right:6%;bottom:8px;font-size:92px}
+
+    /* KATEGORİ ŞERİDİ */
+    .category-strip{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:10px;
+      padding:12px 5%;
+      background:#fff;
+      border-bottom:1px solid #eee7df;
+    }
+    .category{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:7px 8px;
+    }
+    .category-icon{
+      width:53px;height:53px;flex:none;
+      border-radius:50%;
+      background:var(--cream);
+      display:grid;place-items:center;
+      font-size:23px;
+      border:1px solid #eee1d2;
+    }
+    .category strong{
+      display:block;
+      font-size:10px;
+      letter-spacing:1px;
+    }
+    .category span{
+      display:block;
+      color:#756a61;
+      font-size:8px;
+      margin-top:2px;
+    }
+
+    /* ÜRÜNLER */
+    section.shop{
+      padding:30px 4.2% 27px;
+    }
+    .section-title{
+      text-align:center;
+      margin-bottom:24px;
+    }
+    .section-title h2{
+      font:500 22px "Cormorant Garamond",serif;
+      letter-spacing:5px;
+      text-transform:uppercase;
+    }
+    .ornament{
+      color:var(--gold);
+      font-size:14px;
+      margin-top:5px;
+    }
+    .filters{
+      display:flex;
+      justify-content:center;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .filter{
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--text);
+      border-radius:999px;
+      padding:8px 14px;
+      font:600 10px Arial,sans-serif;
+    }
+    .filter.active,.filter:hover{
+      background:var(--dark);
+      color:#fff;
+      border-color:var(--dark);
+    }
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:16px;
+    }
+    .product{
+      background:#fff;
+      border:1px solid #eee5dc;
+      box-shadow:0 5px 16px rgba(63,45,32,.06);
+      transition:.2s;
+      overflow:hidden;
+      cursor:pointer;
+    }
+    .product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .product-art{
+      height:205px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(135deg,#e8dccd,#faf5ed);
+    }
+    .product:nth-child(2n) .product-art{background:linear-gradient(135deg,#e4e9dc,#faf8ef)}
+    .product:nth-child(3n) .product-art{background:linear-gradient(135deg,#ead9c8,#fff8ef)}
+    .product:nth-child(4n) .product-art{background:linear-gradient(135deg,#4b2925,#85564d)}
+    .product:nth-child(5n) .product-art{background:linear-gradient(135deg,#d9eee5,#fff1dc)}
+    .product-art img.product-image{width:100%;height:100%;object-fit:cover;display:block}
+    .product-art:has(img.product-image){padding:0}
+    .mini-card{
+      width:61%;height:83%;
+      background:#fffdf8;
+      border:1px solid #c9b89e;
+      box-shadow:0 9px 20px rgba(60,43,29,.18);
+      display:flex;align-items:center;justify-content:center;
+      text-align:center;padding:12px;
+    }
+    .mini-card-inner{width:100%}
+    .mini-card small{
+      display:block;
+      font:6px/1.4 Arial,sans-serif;
+      letter-spacing:1.5px;
+      color:#796a5b;
+    }
+    .mini-card h3{
+      font:500 18px/1.05 "Cormorant Garamond",serif;
+      margin:11px 0;
+    }
+    .new-tag{
+      position:absolute;left:7px;top:7px;
+      background:var(--gold);color:#fff;
+      padding:4px 6px;font:8px Arial,sans-serif;
+      letter-spacing:1px;
+    }
+    .product-body{padding:10px 11px 11px}
+    .product-tag{
+      font:8px Arial,sans-serif;
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+    .product-body h3{
+      font-size:11px;
+      font-weight:500;
+      margin:3px 0 5px;
+      min-height:31px;
+    }
+    .product-body p{
+      display:-webkit-box;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:2;
+      overflow:hidden;
+      color:var(--muted);
+      font-size:9px;
+      line-height:1.55;
+      min-height:28px;
+    }
+    .product-foot{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:6px;
+    }
+    .price{font:600 12px Arial,sans-serif}
+    .add{
+      width:31px;height:31px;
+      border:1px solid #decfbd;
+      border-radius:50%;
+      background:#fff;
+      color:var(--text);
+      font-size:15px;
+      position:relative;
+      z-index:1;
+    }
+    .add:hover{background:var(--dark);color:#fff}
+
+    /* GÜVEN ŞERİDİ */
+    .features{
+      margin:0 4.2% 15px;
+      background:#f4efe9;
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:10px;
+      padding:16px 2%;
+    }
+    .feature{display:flex;align-items:center;gap:10px}
+    .feature-icon{font-size:23px;color:var(--gold)}
+    .feature strong{display:block;font-size:9px;letter-spacing:.5px}
+    .feature span{display:block;font-size:8px;color:#6e645b}
+
+    /* HAKKIMIZDA */
+    .about{
+      margin:0 4.2% 15px;
+      min-height:160px;
+      padding:30px 45px;
+      background:var(--cream);
+      display:grid;
+      grid-template-columns:170px 1fr 270px;
+      gap:30px;
+      align-items:center;
+      overflow:hidden;
+    }
+    .about h2{
+      font:500 28px "Cormorant Garamond",serif;
+      letter-spacing:3px;
+    }
+    .about p{
+      font:15px/1.8 "Cormorant Garamond",serif;
+      color:#5d5044;
+    }
+    .about .quote{
+      text-align:right;
+      font:italic 18px "Cormorant Garamond",serif;
+    }
+
+    /* SSS */
+    .faq{
+      max-width:800px;
+      margin:35px auto;
+      padding:0 24px;
+    }
+    details{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:15px 18px;
+      margin:9px 0;
+    }
+    summary{cursor:pointer;font-size:13px;font-weight:600}
+    details p{color:var(--muted);font-size:12px;padding-top:10px}
+
+    /* FOOTER */
+    footer{
+      background:var(--dark);
+      color:#f5ede4;
+      padding:35px 6%;
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:30px;
+    }
+    footer h3{
+      font:500 25px "Cormorant Garamond",serif;
+      letter-spacing:4px;
+      margin-bottom:10px;
+    }
+    footer h4{font-size:10px;letter-spacing:1px;margin-bottom:9px}
+    footer p,footer a{display:block;font-size:9px;color:#d4c8bc;margin:5px 0}
+    .copyright{
+      grid-column:1/-1;
+      border-top:1px solid #69584a;
+      padding-top:13px;
+      font-size:8px;
+      color:#bcae9f;
+    }
+
+    /* SEPET DRAWER */
+    .overlay{
+      position:fixed;inset:0;
+      background:rgba(35,27,22,.45);
+      z-index:70;display:none;
+    }
+    .overlay.open{display:block}
+    .drawer{
+      position:absolute;right:0;top:0;
+      width:min(450px,100%);height:100%;
+      background:#fffdf9;
+      padding:24px;
+      display:flex;flex-direction:column;
+    }
+    .drawer-head{
+      display:flex;justify-content:space-between;align-items:center;
+      padding-bottom:15px;border-bottom:1px solid var(--line)
+    }
+    .drawer-head h2{font:500 30px "Cormorant Garamond",serif}
+    .close{border:0;background:transparent;font-size:28px}
+    #cartItems{flex:1;overflow:auto;padding:10px 0}
+    .cart-item{
+      display:grid;grid-template-columns:1fr auto;gap:10px;
+      padding:15px 0;border-bottom:1px solid var(--line)
+    }
+    .cart-item h4{font:500 18px "Cormorant Garamond",serif}
+    .cart-item p{font:11px Arial,sans-serif;color:var(--muted)}
+    .qty{display:flex;align-items:center;gap:8px;margin-top:7px}
+    .qty button{
+      width:28px;height:28px;border:1px solid var(--line);
+      background:#fff;border-radius:8px
+    }
+    .remove{border:0;background:none;color:#9b5c50;font-size:10px}
+    .empty{text-align:center;color:var(--muted);padding:50px 10px}
+    .total{border-top:1px solid var(--line);padding-top:16px}
+    .total-row{
+      display:flex;justify-content:space-between;
+      font:bold 15px Arial,sans-serif;margin-bottom:14px
+    }
+    .checkout{
+      width:100%;padding:13px;border:0;
+      background:var(--dark);color:#fff;font-size:11px;font-weight:700
+    }
+
+    /* SİPARİŞ MODALI */
+    .modal{
+      position:fixed;inset:0;
+      background:rgba(35,27,22,.55);
+      z-index:80;display:none;align-items:center;justify-content:center;padding:18px
+    }
+    .modal.open{display:flex}
+    .modal-card{
+      width:min(600px,100%);max-height:90vh;overflow:auto;
+      background:#fffdf9;border-radius:20px;padding:27px
+    }
+    .product-preview{margin:18px 0;background:var(--soft);border-radius:14px;overflow:hidden}
+    .product-preview img{display:block;width:100%;max-height:58vh;object-fit:contain}
+    .product-preview .mini-card{width:64%;height:360px;margin:24px auto}
+    .product-details h3{font:500 32px/1.05 "Cormorant Garamond",serif}
+    .product-details p{margin-top:9px;color:var(--muted);font-size:12px}
+    .product-details .product-foot{margin-top:16px}
+    .modal-top{display:flex;justify-content:space-between;align-items:center}
+    .modal-card h2{font:500 32px "Cormorant Garamond",serif}
+    .notice{
+      background:var(--soft);padding:11px;border-radius:12px;
+      margin-top:13px;font-size:11px;color:#65594f
+    }
+    .form-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px
+    }
+    .field{display:flex;flex-direction:column;gap:5px}
+    .field.full{grid-column:1/-1}
+    label{font:bold 9px Arial,sans-serif;color:#665b53}
+    input,textarea{
+      border:1px solid var(--line);background:#fff;border-radius:10px;
+      padding:11px;outline:none;font-size:12px
+    }
+    input:focus,textarea:focus{border-color:var(--gold)}
+    textarea{min-height:95px;resize:vertical}
+    .submit{
+      width:100%;border:0;background:var(--dark);color:#fff;
+      padding:13px;font-size:11px;font-weight:700
+    }
+
+    @media(max-width:1150px){
+      nav{gap:16px}
+      .product-grid{grid-template-columns:repeat(3,1fr)}
+      .category-strip{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(max-width:800px){
+      .topbar span:nth-child(2){display:none}
+      .nav{padding:15px 20px;flex-wrap:wrap}
+      .brand{font-size:29px}
+      nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start;padding-bottom:3px}
+      .hero{grid-template-columns:1fr}
+      .hero-copy{min-height:390px;padding:48px 8%}
+      .hero-art{min-height:350px}
+      .category-strip{grid-template-columns:repeat(2,1fr);padding:10px 4%}
+      .features{grid-template-columns:1fr 1fr}
+      .about{grid-template-columns:1fr;padding:28px}
+      .about .quote{text-align:left}
+      footer{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:560px){
+      .product-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+      .product-art{height:160px}
+      .features{grid-template-columns:1fr}
+      .hero h1{font-size:45px}
+      .hero-invite{left:29%}
+      .hero-card-shadow{left:24%}
+      .form-grid{grid-template-columns:1fr}
+      .field.full{grid-column:auto}
+      footer{grid-template-columns:1fr}
+      .copyright{grid-column:auto}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span><b>✧</b> Tüm ürünler dijitaldir. Kişiselleştirilir ve e-posta ile teslim edilir.</span>
+    <span><b>✉</b> Kargo yok · E-posta ile dijital teslimat</span>
+    <span><b>♡</b> %100 Güvenli Ödeme</span>
+  </div>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#anasayfa">NEVARISSE<small>EVENT DESIGN STUDIO</small></a>
+
+      <nav>
+        <a href="#anasayfa">Anasayfa</a>
+        <a href="#dugun">Düğün</a>
+        <a href="#nisan">Nişan & Kına</a>
+        <a href="#dogum">Doğum Günü</a>
+        <a href="#baby">Bebek Partisi</a>
+        <a href="#diger">Diğer Ürünler</a>
+        <a href="#paketler">Paketler</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="header-icon" aria-label="Ara">⌕</button>
+        <button class="header-icon" aria-label="Hesabım">♙</button>
+        <button class="cart-btn" onclick="openCart()" aria-label="Sepet">♧<span class="badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="anasayfa">
+      <div class="hero-copy">
+        <div class="eyebrow">Nevarisse Event Design Studio</div>
+        <h1>Hayalinizdeki<br><em>anları tasarlıyoruz.</em></h1>
+        <div class="gold-line"></div>
+        <p>Düğün, nişan, kına, doğum günü ve tüm özel anlarınız için zarif, modern ve size özel dijital tasarımlar.</p>
+        <a class="hero-button" href="#urunler">ALIŞVERİŞE BAŞLA &nbsp; →</a>
+      </div>
+
+      <div class="hero-art">
+        <div class="flower one">✾</div>
+        <div class="flower two">✿</div>
+        <div class="hero-ribbon"></div>
+        <div class="hero-card-shadow"></div>
+        <div class="hero-invite">
+          <small>THE WEDDING OF</small>
+          <h2>Elif<br>&<br>Mert</h2>
+          <p>Bu özel günümüzde<br>aramızda olmanızdan<br>mutluluk duyarız.</p>
+          <p style="margin-top:13px">12 EYLÜL 2026<br>CUMARTESİ · 19.00</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="category-strip">
+      <a class="category" href="#dugun"><div class="category-icon">💍</div><div><strong>DÜĞÜN</strong><span>Tüm düğün ürünleri</span></div></a>
+      <a class="category" href="#nisan"><div class="category-icon">💎</div><div><strong>NİŞAN & KINA</strong><span>Nişan ve kına gecesi</span></div></a>
+      <a class="category" href="#dogum"><div class="category-icon">🎂</div><div><strong>DOĞUM GÜNÜ</strong><span>Doğum günü tasarımları</span></div></a>
+      <a class="category" href="#baby"><div class="category-icon">🍼</div><div><strong>BEBEK PARTİSİ</strong><span>Baby shower ürünleri</span></div></a>
+      <a class="category" href="#davetiyeler"><div class="category-icon">💌</div><div><strong>DAVETİYE</strong><span>Davetiye koleksiyonu</span></div></a>
+      <a class="category" href="#paketler"><div class="category-icon">🎁</div><div><strong>PAKETLER</strong><span>Avantajlı paketler</span></div></a>
+    </div>
+
+    <section class="shop" id="urunler">
+      <div class="section-title">
+        <h2>Öne Çıkan Ürünler</h2>
+        <div class="ornament">⌁ ❦ ⌁</div>
+      </div>
+
+      <div class="filters">
+        <button class="filter active" data-filter="all">Tümü</button>
+        <button class="filter" data-filter="wedding">Düğün</button>
+        <button class="filter" data-filter="engagement">Nişan & Kına</button>
+        <button class="filter" data-filter="birthday">Doğum Günü</button>
+        <button class="filter" data-filter="baby">Bebek Partisi</button>
+        <button class="filter" data-filter="other">Diğer Ürünler</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="shop" id="diger" style="padding-top:10px">
+      <div class="section-title">
+        <h2>Nevarisse Dokunuşu</h2>
+        <div class="ornament">✦</div>
+      </div>
+    </section>
+
+    <div class="features">
+      <div class="feature"><div class="feature-icon">✉</div><div><strong>DİJİTAL TESLİMAT</strong><span>Tasarımınız e-posta ile iletilir</span></div></div>
+      <div class="feature"><div class="feature-icon">♧</div><div><strong>KİŞİSELLEŞTİRİLİR</strong><span>İsim, tarih ve bilgilere göre özel</span></div></div>
+      <div class="feature"><div class="feature-icon">⟳</div><div><strong>SINIRSIZ REVİZYON</strong><span>Memnun kalana kadar düzenleme</span></div></div>
+      <div class="feature"><div class="feature-icon">♧</div><div><strong>%100 GÜVENLİ ÖDEME</strong><span>Güvenli alışveriş</span></div></div>
+      <div class="feature"><div class="feature-icon">♡</div><div><strong>MÜŞTERİ MEMNUNİYETİ</strong><span>Sizin mutluluğunuz önceliğimiz</span></div></div>
+    </div>
+
+    <section class="about" id="hakkimizda">
+      <h2>NEVARISSE</h2>
+      <p>Özel anlarınız için zarif, modern ve zamansız dijital tasarımlar üretiyoruz. Hayalinizdeki davetiyeyi birlikte tasarlayalım ve güzel anılarınızı şık bir dokunuşla tamamlayalım.</p>
+      <div class="quote">“En güzel anlar,<br>özenle tasarlanır.”</div>
+    </section>
+
+    <section id="paketler" style="padding-top:40px;padding-bottom:50px">
+      <div class="section-title">
+        <h2>Nasıl Çalışır?</h2>
+        <div class="ornament">❦</div>
+      </div>
+      <div class="faq">
+        <details><summary>1. Tasarımını seç</summary><p>Koleksiyondan özel gününüze en uygun dijital tasarımı seçin ve sepete ekleyin.</p></details>
+        <details><summary>2. Bilgilerinizi iletin</summary><p>İsim, tarih, mekan ve diğer kişiselleştirme bilgilerinizi sipariş formundan gönderin.</p></details>
+        <details><summary>3. Tasarımınız hazırlansın</summary><p>Tasarımınız verdiğiniz bilgilere göre hazırlanır ve dijital olarak teslim edilir.</p></details>
+      </div>
+    </section>
+
+    <section id="sss" style="padding-top:20px;padding-bottom:55px">
+      <div class="section-title">
+        <h2>SSS</h2>
+        <div class="ornament">⌁ ❦ ⌁</div>
+      </div>
+      <div class="faq">
+        <details><summary>Ürünler fiziksel mi?</summary><p>Hayır. Mağazadaki temel ürünler dijital tasarımlardır; fiziksel kargo gönderilmez.</p></details>
+        <details><summary>Tasarım kişiselleştirilebilir mi?</summary><p>Evet. İsim, tarih, mekan ve özel notlarınızı sipariş formundan iletebilirsiniz.</p></details>
+        <details><summary>Ürünler nasıl teslim edilir?</summary><p>Kargo gönderimi yoktur. Tasarımınız dijital olarak e-posta ile iletilir.</p></details>
+      </div>
+    </section>
+    <section class="about" id="iletisim" aria-labelledby="contact-title">
+      <h2 id="contact-title">İLETİŞİM</h2>
+      <p>Sipariş öncesi aklınıza takılan her şey için bize yazın. Tasarımınızı birlikte netleştirelim.</p>
+      <div class="quote"><a href="mailto:info@nevarisse.com">info@nevarisse.com</a></div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <h3>NEVARISSE</h3>
+      <p>Event Design Studio</p>
+      <p>Özel günleriniz için zarif dijital tasarımlar.</p>
+    </div>
+    <div>
+      <h4>KATEGORİLER</h4>
+      <a href="#dugun">Düğün</a>
+      <a href="#nisan">Nişan & Kına</a>
+      <a href="#dogum">Doğum Günü</a>
+      <a href="#baby">Bebek Partisi</a>
+    </div>
+    <div>
+      <h4>ALIŞVERİŞ</h4>
+      <a href="#urunler">Tüm Ürünler</a>
+      <a href="#paketler">Paketler</a>
+      <a href="#davetiyeler">Davetiye</a>
+    </div>
+    <div>
+      <h4>İLETİŞİM</h4>
+      <p>Sipariş ve sorularınız için bize ulaşabilirsiniz.</p>
+      <a href="mailto:info@nevarisse.com">info@nevarisse.com</a>
+    </div>
+    <div class="copyright">© 2026 Nevarisse · Tüm hakları saklıdır.</div>
+  </footer>
+
+  <!-- SEPET -->
+  <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h2>Sepetim</h2>
+        <button class="close" onclick="closeCart()">×</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="total">
+        <div class="total-row"><span>Toplam</span><span id="cartTotal">0 TL</span></div>
+        <button class="checkout" onclick="openCheckout()">SİPARİŞE GEÇ</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SİPARİŞ -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div><div class="eyebrow">Order</div><h2>Sipariş bilgileri</h2></div>
+        <button class="close" onclick="closeCheckout()">×</button>
+      </div>
+      <div class="notice">Formu tamamladığınızda sipariş detaylarınız e-posta uygulamanızda hazır bir taslak olarak açılır. Göndermeden önce bilgileri kontrol edebilirsiniz.</div>
+      <form id="orderForm" class="form-grid">
+        <div class="field"><label>AD SOYAD</label><input id="name" required placeholder="Adınız Soyadınız"></div>
+        <div class="field"><label>E-POSTA</label><input id="email" type="email" required placeholder="ornek@mail.com"></div>
+        <div class="field full"><label>ETKİNLİK BİLGİLERİ</label><textarea id="details" required placeholder="Örn: Elif & Mert, 12 Eylül 2026, İstanbul..."></textarea></div>
+        <div class="field full"><label>EK NOT</label><textarea id="note" placeholder="Renk, yazı tipi veya özel isteğiniz..."></textarea></div>
+        <div class="field full"><button class="submit" type="submit">SİPARİŞ TALEBİ OLUŞTUR</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ÜRÜN DETAYI -->
+  <div class="modal" id="productModal" onclick="if(event.target===this)closeProduct()" role="dialog" aria-modal="true" aria-label="Ürün önizleme">
+    <div class="modal-card" id="productModalContent"></div>
+  </div>
+
+<script>
+const products = [
+  {id:1,cat:'wedding',tag:'Düğün',name:'Ece & Harun Gri Düğün Davetiyesi',desc:'Grafit gri ve platin detaylı, zarif dijital düğün davetiyesi.',price:249,image:'Nevarisse Urunler/zeynep-emir-siyah-altin-davetiye-onizleme.svg'},
+  {id:2,cat:'wedding',tag:'Düğün',name:'Minimal Düğün Davetiye Seti',desc:'Davetiye, RSVP ve detay kartlarından oluşan sade set.',price:399},
+  {id:3,cat:'other',tag:'Diğer Ürünler',name:'Lila Dalga Duvar Kağıdı',desc:'Yumuşak lila tonlarında estetik dijital duvar kağıdı.',price:149,image:'Nevarisse Urunler/lila-dalga-duvar-kagidi.svg'},
+  {id:4,cat:'wedding',tag:'Düğün',name:'Zarif Karşılama Panosu',desc:'Düğün girişinde kullanılmak üzere hazırlanan zarif tasarım.',price:179},
+  {id:5,cat:'other',tag:'Diğer Ürünler',name:'Pembe Bloom Duvar Kağıdı',desc:'Pastel pembe tonlarında modern ve romantik duvar kağıdı.',price:99,image:'Nevarisse Urunler/pembe-bloom-duvar-kagidi.svg'},
+  {id:6,cat:'engagement',tag:'Nişan & Kına',name:'Kına Gecesi Seti',desc:'Davetiye, masa kartı ve karşılama tasarımından oluşan set.',price:449},
+  {id:7,cat:'engagement',tag:'Nişan & Kına',name:'Masa İsim Kartları Seti',desc:'Misafir masaları için zarif isim kartı seti.',price:129},
+  {id:8,cat:'birthday',tag:'Doğum Günü',name:'Doğum Günü Davetiyesi',desc:'Neşeli ve kişiselleştirilebilir dijital doğum günü davetiyesi.',price:199,image:'Nevarisse Urunler/dogum-gunu-davetiye.svg'},
+  {id:9,cat:'birthday',tag:'Doğum Günü',name:'Doğum Günü Parti Seti',desc:'Davetiye, menü ve hoş geldiniz tasarımlarından oluşan parti seti.',price:399},
+  {id:10,cat:'baby',tag:'Bebek Partisi',name:'Bebek Partisi Davetiyesi',desc:'Sade ve tatlı dijital bebek partisi davetiyesi.',price:229},
+  {id:11,cat:'baby',tag:'Bebek Partisi',name:'Bebek Partisi Oyun Kartları',desc:'Etkinlikte kullanabileceğiniz eğlenceli dijital oyun kartları.',price:179},
+  {id:12,cat:'baby',tag:'Bebek Partisi',name:'Zarif Bebek Karşılama Panosu',desc:'Bebek partisi için şık ve sade karşılama panosu.',price:179}
+];
+
+let cart = JSON.parse(localStorage.getItem('nevarisse_cart') || '[]');
+
+function art(name){
+  const clean=name.replace(/\s+/g,' ').trim();
+  const words=clean.split(' ');
+  const first=words.slice(0, Math.ceil(words.length/2)).join(' ');
+  const second=words.slice(Math.ceil(words.length/2)).join(' ');
+  return `<div class="mini-card"><div class="mini-card-inner">
+    <small>NEVARISSE TASARIM STÜDYOSU</small>
+    <h3>${first}<br>${second}</h3>
+    <small>DİJİTAL TASARIM</small>
+  </div></div>`;
+}
+
+function renderProducts(filter='all'){
+  const grid=document.getElementById('productGrid');
+  const list=products.filter(p=>filter==='all'||p.cat===filter);
+
+  grid.innerHTML=list.map((p,index)=>`
+    <article class="product" data-category="${p.cat}">
+      <div class="product-art" role="button" tabindex="0" aria-label="${p.name} ürün detayını aç" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct(${p.id})}">
+        ${index<6 ? '<span class="new-tag">YENİ</span>' : ''}
+        ${(p.image || ({2:'Nevarisse Urunler/romantik-davetiye.svg',10:'Nevarisse Urunler/cicekli-davetiye.svg'}[p.id])) ? `<img class="product-image" src="${p.image || ({2:'Nevarisse Urunler/romantik-davetiye.svg',10:'Nevarisse Urunler/cicekli-davetiye.svg'}[p.id])}" alt="${p.name}" loading="lazy">` : art(p.name)}
+      </div>
+      <div class="product-body">
+        <div class="product-tag">${p.tag}</div>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="product-foot">
+          <span class="price">${p.price.toLocaleString('tr-TR')} TL</span>
+          <button class="add" onclick="addToCart(${p.id})" aria-label="Sepete ekle">♧</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function save(){
+  localStorage.setItem('nevarisse_cart',JSON.stringify(cart));
+}
+
+function addToCart(id){
+  const found=cart.find(x=>x.id===id);
+  if(found) found.qty++;
+  else cart.push({id,qty:1});
+  save();
+  renderCart();
+  openCart();
+}
+
+function changeQty(id,delta){
+  const item=cart.find(x=>x.id===id);
+  if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0) cart=cart.filter(x=>x.id!==id);
+  save();
+  renderCart();
+}
+
+function removeItem(id){
+  cart=cart.filter(x=>x.id!==id);
+  save();
+  renderCart();
+}
+
+function renderCart(){
+  const box=document.getElementById('cartItems');
+
+  if(!cart.length){
+    box.innerHTML='<div class="empty">Sepetiniz şu an boş.</div>';
+  }else{
+    box.innerHTML=cart.map(item=>{
+      const p=products.find(x=>x.id===item.id);
+      return `<div class="cart-item">
+        <div>
+          <h4>${p.name}</h4>
+          <p>${p.price.toLocaleString('tr-TR')} TL</p>
+          <div class="qty">
+            <button onclick="changeQty(${p.id},-1)">−</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty(${p.id},1)">+</button>
+          </div>
+        </div>
+        <button class="remove" onclick="removeItem(${p.id})">Sil</button>
+      </div>`;
+    }).join('');
+  }
+
+  const total=cart.reduce((s,i)=>{
+    const p=products.find(p=>p.id===i.id);
+    return s+p.price*i.qty;
+  },0);
+
+  document.getElementById('cartTotal').textContent=total.toLocaleString('tr-TR')+' TL';
+  document.getElementById('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0);
+}
+
+function openCart(){
+  document.getElementById('cartOverlay').classList.add('open');
+  renderCart();
+}
+
+function closeCart(){
+  document.getElementById('cartOverlay').classList.remove('open');
+}
+
+function openCheckout(){
+  if(!cart.length){
+    alert('Önce sepetinize ürün ekleyin.');
+    return;
+  }
+  closeCart();
+  document.getElementById('checkoutModal').classList.add('open');
+}
+
+function closeCheckout(){
+  document.getElementById('checkoutModal').classList.remove('open');
+}
+
+function openProduct(id){
+  const p=products.find(item=>item.id===id);
+  if(!p)return;
+  const image=p.image || ({2:'Nevarisse Urunler/romantik-davetiye.svg',10:'Nevarisse Urunler/cicekli-davetiye.svg'}[p.id]);
+  document.getElementById('productModalContent').innerHTML=`
+    <div class="modal-top"><div><div class="eyebrow">${p.tag}</div><h2>${p.name}</h2></div><button class="close" onclick="closeProduct()" aria-label="Kapat">×</button></div>
+    <div class="product-preview">${image ? `<img src="${image}" alt="${p.name}">` : art(p.name)}</div>
+    <div class="product-details"><p>${p.desc}</p><div class="product-foot"><span class="price">${p.price.toLocaleString('tr-TR')} TL</span><button class="hero-button" onclick="addToCart(${p.id});closeProduct()">SEPETE EKLE</button></div></div>`;
+  document.getElementById('productModal').classList.add('open');
+}
+
+function closeProduct(){
+  document.getElementById('productModal').classList.remove('open');
+}
+
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape')return;
+  closeCart();
+  closeCheckout();
+  closeProduct();
+});
+
+function setProductFilter(filter){
+  document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===filter));
+  renderProducts(filter);
+}
+
+document.querySelectorAll('.filter').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(btn.dataset.filter);
+  });
+});
+
+const categoryFilters={
+  '#dugun':'wedding', '#nisan':'engagement', '#dogum':'birthday',
+  '#baby':'baby', '#davetiyeler':'all'
+};
+document.querySelectorAll('a[href]').forEach(link=>{
+  const filter=categoryFilters[link.getAttribute('href')];
+  if(!filter)return;
+  link.addEventListener('click',event=>{
+    event.preventDefault();
+    setProductFilter(filter);
+    document.getElementById('urunler').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+document.getElementById('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+
+  const items=cart.map(i=>{
+    const p=products.find(p=>p.id===i.id);
+    return `${p.name} x${i.qty}`;
+  }).join(', ');
+
+  const total=cart.reduce((s,i)=>{
+    const p=products.find(p=>p.id===i.id);
+    return s+p.price*i.qty;
+  },0);
+
+  const subject=encodeURIComponent(`Yeni sipariş talebi — ${document.getElementById('name').value}`);
+  const body=encodeURIComponent([
+    `Ürünler: ${items}`,
+    `Toplam: ${total.toLocaleString('tr-TR')} TL`,
+    '',
+    `Ad Soyad: ${document.getElementById('name').value}`,
+    `E-posta: ${document.getElementById('email').value}`,
+    `Etkinlik bilgileri: ${document.getElementById('details').value}`,
+    `Ek not: ${document.getElementById('note').value}`
+  ].join('\n'));
+  window.location.href=`mailto:info@nevarisse.com?subject=${subject}&body=${body}`;
+
+  alert(
+    `Sipariş talebiniz hazırlandı!\n\n` +
+    `Ürünler: ${items}\n` +
+    `Toplam: ${total.toLocaleString('tr-TR')} TL\n\n` +
+    `Müşteri bilgileriniz kaydedilmek üzere hazırlandı.`
+  );
+});
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
