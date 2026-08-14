@@ -487,7 +487,47 @@
     .cart-item{
       display:grid;grid-template-columns:1fr auto;gap:10px;
       padding:15px 0;border-bottom:1px solid var(--line)
-    }
+     } 
+    .cart-thumb{
+  width:72px;
+  height:72px;
+  border-radius:10px;
+  overflow:hidden;
+  background:var(--soft);
+  flex-shrink:0;
+}
+
+.cart-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.cart-thumb .mini-card{
+  width:100%;
+  height:100%;
+  margin:0;
+  border-radius:0;
+}
+
+.cart-thumb .mini-card-inner{
+  padding:8px;
+}
+
+.cart-thumb .mini-card h3{
+  font-size:10px;
+}
+
+.cart-product{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+
+.cart-product-info{
+  min-width:0;
+}
     .cart-item h4{font:500 18px "Cormorant Garamond",serif}
     .cart-item p{font:11px Arial,sans-serif;color:var(--muted)}
     .qty{display:flex;align-items:center;gap:8px;margin-top:7px}
@@ -868,7 +908,9 @@ function renderCart(){
     box.innerHTML=cart.map(item=>{
       const p=products.find(x=>x.id===item.id);
       return `<div class="cart-item">
-        <div>
+          <img src="${p.image}" alt="${p.name}" class="cart-product-image">
+
+          <div>
           <h4>${p.name}</h4>
           <p>${p.price.toLocaleString('tr-TR')} TL</p>
           <div class="qty">
