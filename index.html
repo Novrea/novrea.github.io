@@ -487,47 +487,7 @@
     .cart-item{
       display:grid;grid-template-columns:1fr auto;gap:10px;
       padding:15px 0;border-bottom:1px solid var(--line)
-     } 
-    .cart-thumb{
-  width:72px;
-  height:72px;
-  border-radius:10px;
-  overflow:hidden;
-  background:var(--soft);
-  flex-shrink:0;
-}
-
-.cart-thumb img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
-.cart-thumb .mini-card{
-  width:100%;
-  height:100%;
-  margin:0;
-  border-radius:0;
-}
-
-.cart-thumb .mini-card-inner{
-  padding:8px;
-}
-
-.cart-thumb .mini-card h3{
-  font-size:10px;
-}
-
-.cart-product{
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-}
-
-.cart-product-info{
-  min-width:0;
-}
+    }
     .cart-item h4{font:500 18px "Cormorant Garamond",serif}
     .cart-item p{font:11px Arial,sans-serif;color:var(--muted)}
     .qty{display:flex;align-items:center;gap:8px;margin-top:7px}
@@ -618,6 +578,30 @@
       footer{grid-template-columns:1fr}
       .copyright{grid-column:auto}
     }
+
+    /* GELİŞTİRİLMİŞ MAĞAZA EKLENTİLERİ */
+    .search-panel{
+      position:fixed;top:0;right:0;width:min(430px,100%);height:100%;
+      background:#fffdf9;z-index:90;padding:24px;transform:translateX(100%);
+      transition:.25s;box-shadow:-10px 0 30px rgba(67,49,35,.12);
+    }
+    .search-panel.open{transform:translateX(0)}
+    .search-results{margin-top:18px;display:grid;gap:8px}
+    .search-result{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+    .search-result strong{font-size:12px}.search-result span{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+    .legal{max-width:900px;margin:0 auto;padding:45px 24px}
+    .legal h2{font:500 30px "Cormorant Garamond",serif;letter-spacing:2px;margin-bottom:14px}
+    .legal p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:12px}
+    .package-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 4.2%}
+    .package-card{border:1px solid var(--line);background:#fff;padding:20px;box-shadow:0 5px 16px rgba(63,45,32,.05)}
+    .package-card h3{font:500 23px "Cormorant Garamond",serif;margin-bottom:7px}
+    .package-card p{font-size:10px;color:var(--muted);min-height:45px}
+    .package-card .price{display:block;margin:12px 0}
+    .package-card button{border:0;background:var(--dark);color:#fff;padding:10px 13px;font-size:9px;font-weight:700}
+    .account-note{font-size:11px;color:var(--muted);line-height:1.6}
+    @media(max-width:800px){.package-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.package-grid{grid-template-columns:1fr}}
+
   </style>
 </head>
 <body>
@@ -644,8 +628,8 @@
       </nav>
 
       <div class="header-actions">
-        <button class="header-icon" aria-label="Ara">⌕</button>
-        <button class="header-icon" aria-label="Hesabım">♙</button>
+        <button class="header-icon" aria-label="Ara" onclick="openSearch()">⌕</button>
+        <button class="header-icon" aria-label="Hesabım" onclick="openAccount()">♙</button>
         <button class="cart-btn" onclick="openCart()" aria-label="Sepet">♧<span class="badge" id="cartCount">0</span></button>
       </div>
     </div>
@@ -725,11 +709,44 @@
 
     <section id="paketler" style="padding-top:40px;padding-bottom:50px">
       <div class="section-title">
+        <h2>Nevarisse Paketleri</h2>
+        <div class="ornament">❦</div>
+      </div>
+      <div class="package-grid">
+        <div class="package-card">
+          <h3>Düğün Paketi</h3>
+          <p>Dijital davetiye, RSVP kartı, detay kartı ve karşılama tasarımı.</p>
+          <span class="price">699 TL</span>
+          <button onclick="addPackageToCart('Düğün Paketi',699)">PAKETE EKLE</button>
+        </div>
+        <div class="package-card">
+          <h3>Nişan & Kına</h3>
+          <p>Davetiyeniz, masa isim kartları ve karşılama tasarımı birlikte.</p>
+          <span class="price">649 TL</span>
+          <button onclick="addPackageToCart('Nişan & Kına Paketi',649)">PAKETE EKLE</button>
+        </div>
+        <div class="package-card">
+          <h3>Doğum Günü</h3>
+          <p>Davetiyeye ek olarak menü ve hoş geldiniz tasarımını içerir.</p>
+          <span class="price">599 TL</span>
+          <button onclick="addPackageToCart('Doğum Günü Paketi',599)">PAKETE EKLE</button>
+        </div>
+        <div class="package-card">
+          <h3>Baby Shower</h3>
+          <p>Davetiyeye ek olarak oyun kartları ve karşılama tasarımı.</p>
+          <span class="price">579 TL</span>
+          <button onclick="addPackageToCart('Baby Shower Paketi',579)">PAKETE EKLE</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="nasil-calisir" style="padding-top:20px;padding-bottom:40px">
+      <div class="section-title">
         <h2>Nasıl Çalışır?</h2>
         <div class="ornament">❦</div>
       </div>
       <div class="faq">
-        <details><summary>1. Tasarımını seç</summary><p>Koleksiyondan özel gününüze en uygun dijital tasarımı seçin ve sepete ekleyin.</p></details>
+        <details open><summary>1. Tasarımını seç</summary><p>Koleksiyondan özel gününüze en uygun dijital tasarımı seçin ve sepete ekleyin.</p></details>
         <details><summary>2. Bilgilerinizi iletin</summary><p>İsim, tarih, mekan ve diğer kişiselleştirme bilgilerinizi sipariş formundan gönderin.</p></details>
         <details><summary>3. Tasarımınız hazırlansın</summary><p>Tasarımınız verdiğiniz bilgilere göre hazırlanır ve dijital olarak teslim edilir.</p></details>
       </div>
@@ -751,6 +768,23 @@
       <p>Sipariş öncesi aklınıza takılan her şey için bize yazın. Tasarımınızı birlikte netleştirelim.</p>
       <div class="quote"><a href="mailto:nevarisse.tasarim@gmail.com">nevarisse.tasarim@gmail.com</a></div>
     </section>
+
+    <section class="legal" id="gizlilik">
+      <h2>Gizlilik Politikası</h2>
+      <p>Nevarisse, sipariş oluşturma sırasında paylaşılan ad, e-posta ve etkinlik bilgilerini siparişi hazırlamak, müşteriyle iletişim kurmak ve dijital teslimatı gerçekleştirmek amacıyla kullanır.</p>
+      <p>Ödeme ve sipariş altyapısı kurulurken kullanılacak hizmet sağlayıcıların kendi gizlilik ve veri işleme koşulları ayrıca geçerli olabilir.</p>
+    </section>
+    <section class="legal" id="kosullar">
+      <h2>Kullanım Koşulları</h2>
+      <p>Nevarisse ürünleri dijital tasarım ürünleridir. Ürün açıklamalarında belirtilen kişiselleştirme kapsamı siparişe göre uygulanır.</p>
+      <p>Tasarımın kişiselleştirilmesi için müşterinin verdiği bilgilerin doğru ve eksiksiz olması gerekir. Nihai teslim öncesi müşteri tarafından kontrol edilmesi önerilir.</p>
+    </section>
+    <section class="legal" id="iade">
+      <h2>İade / İptal Bilgilendirmesi</h2>
+      <p>Dijital ürünlerde iade ve iptal koşulları ürünün hazırlanma ve teslim durumuna göre değerlendirilir. Satın alma öncesinde ürün açıklamasını ve teslim koşullarını inceleyiniz.</p>
+      <p>Bu sayfa genel bilgilendirme amaçlıdır; ödeme sistemi yayına alınmadan önce satış modelinize uygun hukuki metinleri ayrıca netleştirelim.</p>
+    </section>
+
   </main>
 
   <footer>
@@ -771,6 +805,9 @@
       <a href="#urunler">Tüm Ürünler</a>
       <a href="#paketler">Paketler</a>
       <a href="#davetiyeler">Davetiye</a>
+      <a href="#gizlilik">Gizlilik</a>
+      <a href="#kosullar">Kullanım Koşulları</a>
+      <a href="#iade">İade / İptal</a>
     </div>
     <div>
       <h4>İLETİŞİM</h4>
@@ -779,6 +816,21 @@
     </div>
     <div class="copyright">© 2026 Nevarisse · Tüm hakları saklıdır.</div>
   </footer>
+
+
+  <div class="search-panel" id="searchPanel">
+    <div class="modal-top"><h2>Ürün Ara</h2><button class="close" onclick="closeSearch()">×</button></div>
+    <input id="searchInput" type="search" placeholder="Örn. davetiye, düğün..." oninput="runSearch()">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <div class="modal" id="accountModal">
+    <div class="modal-card">
+      <div class="modal-top"><div><div class="eyebrow">Nevarisse</div><h2>Hesabım</h2></div><button class="close" onclick="closeAccount()">×</button></div>
+      <p class="account-note">Şimdilik üyelik gerektirmeden alışveriş yapabilirsiniz. Sipariş geçmişi ve hesap sistemi, gerçek ödeme altyapısı kurulduğunda ayrıca eklenebilir.</p>
+      <button class="submit" style="margin-top:16px" onclick="closeAccount()">TAMAM</button>
+    </div>
+  </div>
 
   <!-- SEPET -->
   <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
@@ -871,6 +923,37 @@ function renderProducts(filter='all'){
   `).join('');
 }
 
+
+function addPackageToCart(name,price){
+  const packageId = 'pkg-' + name.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/gi,'-');
+  const found=cart.find(x=>x.id===packageId);
+  if(found) found.qty++;
+  else {
+    cart.push({id:packageId,qty:1,package:true,name:name,price:price});
+  }
+  save(); renderCart(); openCart();
+}
+
+function getCartProduct(item){
+  if(item.package) return {id:item.id,name:item.name,price:item.price,desc:'Nevarisse dijital tasarım paketi.'};
+  return products.find(x=>x.id===item.id);
+}
+
+function openSearch(){
+  document.getElementById('searchPanel').classList.add('open');
+  setTimeout(()=>document.getElementById('searchInput').focus(),100);
+  runSearch();
+}
+function closeSearch(){document.getElementById('searchPanel').classList.remove('open')}
+function runSearch(){
+  const q=(document.getElementById('searchInput').value||'').toLocaleLowerCase('tr-TR').trim();
+  const results=document.getElementById('searchResults');
+  const list=products.filter(p=>!q || (p.name+' '+p.desc+' '+p.tag).toLocaleLowerCase('tr-TR').includes(q));
+  results.innerHTML=list.length ? list.map(p=>`<button class="search-result" onclick="closeSearch();openProduct(${p.id})"><strong>${p.name}</strong><span>${p.tag} · ${p.price.toLocaleString('tr-TR')} TL</span></button>`).join('') : '<div class="empty">Aramanızla eşleşen ürün bulunamadı.</div>';
+}
+function openAccount(){document.getElementById('accountModal').classList.add('open')}
+function closeAccount(){document.getElementById('accountModal').classList.remove('open')}
+
 function save(){
   localStorage.setItem('nevarisse_cart',JSON.stringify(cart));
 }
@@ -906,11 +989,9 @@ function renderCart(){
     box.innerHTML='<div class="empty">Sepetiniz şu an boş.</div>';
   }else{
     box.innerHTML=cart.map(item=>{
-      const p=products.find(x=>x.id===item.id);
+      const p=getCartProduct(item);
       return `<div class="cart-item">
-          <img src="${p.image}" alt="${p.name}" class="cart-product-image">
-
-          <div>
+        <div>
           <h4>${p.name}</h4>
           <p>${p.price.toLocaleString('tr-TR')} TL</p>
           <div class="qty">
@@ -925,7 +1006,7 @@ function renderCart(){
   }
 
   const total=cart.reduce((s,i)=>{
-    const p=products.find(p=>p.id===i.id);
+    const p=getCartProduct(i);
     return s+p.price*i.qty;
   },0);
 
@@ -975,6 +1056,8 @@ document.addEventListener('keydown',event=>{
   closeCart();
   closeCheckout();
   closeProduct();
+  closeSearch();
+  closeAccount();
 });
 
 function setProductFilter(filter){
@@ -1008,12 +1091,12 @@ document.getElementById('orderForm').addEventListener('submit',e=>{
   e.preventDefault();
 
   const items=cart.map(i=>{
-    const p=products.find(p=>p.id===i.id);
+    const p=getCartProduct(i);
     return `${p.name} x${i.qty}`;
   }).join(', ');
 
   const total=cart.reduce((s,i)=>{
-    const p=products.find(p=>p.id===i.id);
+    const p=getCartProduct(i);
     return s+p.price*i.qty;
   },0);
 
