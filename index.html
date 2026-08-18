@@ -317,6 +317,14 @@
     .product:nth-child(5n) .product-art{background:linear-gradient(135deg,#d9eee5,#fff1dc)}
     .product-art img.product-image{width:100%;height:100%;object-fit:cover;display:block}
     .product-art:has(img.product-image){padding:0}
+    
+    .mobile-badge {
+      position: absolute; right: 7px; top: 7px;
+      background: rgba(51, 40, 31, 0.85); color: #fff;
+      padding: 3px 6px; font: 8px Arial, sans-serif;
+      border-radius: 4px; backdrop-filter: blur(2px); z-index: 2;
+    }
+
     .mini-card{
       width:61%;height:83%;
       background:#fffdf8;
@@ -399,9 +407,32 @@
     .feature strong{display:block;font-size:9px;letter-spacing:.5px}
     .feature span{display:block;font-size:8px;color:#6e645b}
 
+    /* MÜŞTERİ YORUMLARI */
+    .reviews-section {
+      padding: 40px 4.2%;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .review-card {
+      background: var(--soft);
+      padding: 22px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    .review-stars { color: var(--gold); font-size: 14px; margin-bottom: 8px; }
+    .review-text { font: italic 13px/1.6 "Cormorant Garamond", serif; color: var(--text); }
+    .review-author { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 12px; text-transform: uppercase; }
+
     /* HAKKIMIZDA */
     .about{
-      margin:0 4.2% 15px;
+      margin:30px 4.2% 15px;
       min-height:160px;
       padding:30px 45px;
       background:var(--cream);
@@ -463,6 +494,25 @@
       font-size:8px;
       color:#bcae9f;
     }
+
+    /* WHATSAPP İKONU (SABİT) */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 54px;
+      height: 54px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      z-index: 99;
+      transition: transform .2s;
+    }
+    .whatsapp-btn:hover { transform: scale(1.1); }
 
     /* SEPET DRAWER */
     .overlay{
@@ -552,6 +602,7 @@
       nav{gap:16px}
       .product-grid{grid-template-columns:repeat(3,1fr)}
       .category-strip{grid-template-columns:repeat(3,1fr)}
+      .reviews-grid{grid-template-columns:1fr 1fr}
     }
     @media(max-width:800px){
       .topbar span:nth-child(2){display:none}
@@ -566,6 +617,7 @@
       .about{grid-template-columns:1fr;padding:28px}
       .about .quote{text-align:left}
       footer{grid-template-columns:1fr 1fr}
+      .reviews-grid{grid-template-columns:1fr}
     }
     @media(max-width:560px){
       .product-grid{grid-template-columns:repeat(2,1fr);gap:10px}
@@ -593,15 +645,17 @@
     .legal{max-width:900px;margin:0 auto;padding:45px 24px}
     .legal h2{font:500 30px "Cormorant Garamond",serif;letter-spacing:2px;margin-bottom:14px}
     .legal p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:12px}
-    .package-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 4.2%}
-    .package-card{border:1px solid var(--line);background:#fff;padding:20px;box-shadow:0 5px 16px rgba(63,45,32,.05)}
-    .package-card h3{font:500 23px "Cormorant Garamond",serif;margin-bottom:7px}
-    .package-card p{font-size:10px;color:var(--muted);min-height:45px}
-    .package-card .price{display:block;margin:12px 0}
-    .package-card button{border:0;background:var(--dark);color:#fff;padding:10px 13px;font-size:9px;font-weight:700}
+    .package-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 4.2%}
+    .package-card{border:1px solid var(--line);background:#fff;padding:25px;box-shadow:0 5px 16px rgba(63,45,32,.05);position:relative;border-radius:8px;}
+    .package-card.popular{border:2px solid var(--gold);}
+    .package-card .pop-tag{position:absolute;top:-12px;right:15px;background:var(--gold);color:#fff;font-size:8px;font-weight:700;padding:4px 8px;border-radius:4px;letter-spacing:1px;}
+    .package-card h3{font:500 25px "Cormorant Garamond",serif;margin-bottom:7px}
+    .package-card p{font-size:11px;color:var(--muted);min-height:45px;line-height:1.6}
+    .package-card .price{display:block;margin:15px 0;font-size:18px;color:var(--dark)}
+    .package-card button{width:100%;border:0;background:var(--dark);color:#fff;padding:12px 13px;font-size:10px;font-weight:700;letter-spacing:1px}
+    .package-card button:hover{background:var(--gold)}
     .account-note{font-size:11px;color:var(--muted);line-height:1.6}
-    @media(max-width:800px){.package-grid{grid-template-columns:1fr 1fr}}
-    @media(max-width:560px){.package-grid{grid-template-columns:1fr}}
+    @media(max-width:800px){.package-grid{grid-template-columns:1fr}}
 
   </style>
 </head>
@@ -695,6 +749,31 @@
       <div class="feature"><div class="feature-icon">♡</div><div><strong>MÜŞTERİ MEMNUNİYETİ</strong><span>Sizin mutluluğunuz önceliğimiz</span></div></div>
     </div>
 
+    <!-- MÜŞTERİ YORUMLARI -->
+    <section class="reviews-section">
+      <div class="section-title">
+        <h2>Mutlu Müşterilerimiz</h2>
+        <div class="ornament">❦</div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Davetiyemiz tam hayal ettiğimiz gibi oldu. Whatsapp üzerinden misafirlerimize ilettik, herkes tasarıma bayıldı! İlgilendiğiniz için çok teşekkürler."</p>
+          <div class="review-author">Selin & Burak</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Kına gecem için hem davetiye hem karşılama panosu şablonu aldım. Çok hızlı bir şekilde e-postama geldi, baskıyı da sorunsuz aldık."</p>
+          <div class="review-author">Merve K.</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Baby shower partimiz için oyun kartları ve davetiye siparişi vermiştik. Renkler, yazı tipleri o kadar zarifti ki! Tekrar görüşmek üzere."</p>
+          <div class="review-author">Gizem T.</div>
+        </div>
+      </div>
+    </section>
+
     <section class="about" id="hakkimizda">
       <h2>NEVARISSE</h2>
       <p>Özel anlarınız için zarif, modern ve zamansız dijital tasarımlar hazırlıyoruz. Davetiye, karşılama panosu, masa isim kartları ve kutlama setlerini aynı estetik çizgide buluşturarak özel gününüzü bir bütün olarak tasarlıyoruz.</p>
@@ -703,33 +782,28 @@
 
     <section id="paketler" style="padding-top:40px;padding-bottom:50px">
       <div class="section-title">
-        <h2>Nevarisse Paketleri</h2>
+        <h2>Avantajlı Düğün & Etkinlik Paketleri</h2>
         <div class="ornament">❦</div>
       </div>
       <div class="package-grid">
         <div class="package-card">
-          <h3>Düğün Paketi</h3>
-          <p>Düğün Davetiye Seti ve Düğün Karşılama Panosu ile davet ve karşılama tasarımınızı tek pakette tamamlayın.</p>
-          <span class="price">899 TL</span>
-          <button onclick="addPackageToCart('Düğün Paketi',899)">PAKETE EKLE</button>
+          <h3>Basic Paket</h3>
+          <p>Sadece Dijital Davetiye. Whatsapp ve sosyal medya üzerinden göndermek için yüksek çözünürlüklü dijital format.</p>
+          <span class="price">399 TL</span>
+          <button onclick="addPackageToCart('Basic Paket (Dijital Davetiye)',399)">PAKETE EKLE</button>
+        </div>
+        <div class="package-card popular">
+          <span class="pop-tag">EN ÇOK TERCİH EDİLEN</span>
+          <h3>Full Set Paket</h3>
+          <p>Dijital Davetiye + RSVP (Katılım Formu) + Konum Haritası Şablonu + Özel Müzikli Sayfa Tasarımı.</p>
+          <span class="price">699 TL</span>
+          <button onclick="addPackageToCart('Full Set Paket',699)">PAKETE EKLE</button>
         </div>
         <div class="package-card">
-          <h3>Nişan & Kına Paketi</h3>
-          <p>Kına & Nişan Seti ve Masa İsim Kartları ile masa düzeninizi ve karşılama alanınızı uyumlu şekilde tamamlayın.</p>
-          <span class="price">999 TL</span>
-          <button onclick="addPackageToCart('Nişan & Kına Paketi',999)">PAKETE EKLE</button>
-        </div>
-        <div class="package-card">
-          <h3>Doğum Günü Paketi</h3>
-          <p>Doğum Günü Davetiyesi ve Doğum Günü Koleksiyonu ile kutlamanız için uyumlu dijital tasarımlar.</p>
-          <span class="price">749 TL</span>
-          <button onclick="addPackageToCart('Doğum Günü Paketi',749)">PAKETE EKLE</button>
-        </div>
-        <div class="package-card">
-          <h3>Baby Shower Paketi</h3>
-          <p>Baby Shower Davetiyesi, Baby Shower Oyun Kartları ve Baby Shower Karşılama Panosu ile kutlamanızı tamamlayın.</p>
-          <span class="price">749 TL</span>
-          <button onclick="addPackageToCart('Baby Shower Paketi',749)">PAKETE EKLE</button>
+          <h3>Mega Etkinlik Seti</h3>
+          <p>Dijital Davetiye Seti + Baskıya Hazır Karşılama Panosu + Masa İsim Kartları + Anı / Oyun Kartları Şablonu.</p>
+          <span class="price">1.199 TL</span>
+          <button onclick="addPackageToCart('Mega Etkinlik Seti',1199)">PAKETE EKLE</button>
         </div>
       </div>
     </section>
@@ -740,21 +814,22 @@
         <div class="ornament">❦</div>
       </div>
       <div class="faq">
-        <details open><summary>1. Tasarımını seç</summary><p>Koleksiyondan özel gününüze en uygun dijital tasarımı seçin ve sepete ekleyin.</p></details>
-        <details><summary>2. Bilgilerinizi iletin</summary><p>İsim, tarih, mekan ve diğer kişiselleştirme bilgilerinizi sipariş formundan gönderin.</p></details>
-        <details><summary>3. Tasarımınız hazırlansın</summary><p>Tasarımınız verdiğiniz bilgilere göre hazırlanır ve dijital olarak teslim edilir.</p></details>
+        <details open><summary>1. Tasarımını veya Paketini Seç</summary><p>Koleksiyondan özel gününüze en uygun dijital tasarımı veya avantajlı paketi seçip sepete ekleyin.</p></details>
+        <details><summary>2. Bilgilerinizi İletin</summary><p>İsim, tarih, mekan, müzik tercihi ve diğer kişiselleştirme detaylarınızı sipariş formundan gönderin.</p></details>
+        <details><summary>3. Onay & Dijital Teslimat</summary><p>Tasarımınız 24 saat içinde hazırlanır, onayınız alındıktan sonra e-posta ve Whatsapp üzerinden teslim edilir.</p></details>
       </div>
     </section>
 
     <section id="sss" style="padding-top:20px;padding-bottom:55px">
       <div class="section-title">
-        <h2>SSS</h2>
+        <h2>Sıkça Sorulan Sorular (SSS)</h2>
         <div class="ornament">⌁ ❦ ⌁</div>
       </div>
       <div class="faq">
-        <details><summary>Ürünler fiziksel mi?</summary><p>Hayır. Mağazadaki temel ürünler dijital tasarımlardır; fiziksel kargo gönderilmez.</p></details>
-        <details><summary>Tasarım kişiselleştirilebilir mi?</summary><p>Evet. İsim, tarih, mekan ve özel notlarınızı sipariş formundan iletebilirsiniz.</p></details>
-        <details><summary>Ürünler nasıl teslim edilir?</summary><p>Kargo gönderimi yoktur. Tasarımınız dijital olarak e-posta ile iletilir.</p></details>
+        <details><summary>Ürünler fiziksel kargo ile mi geliyor?</summary><p>Hayır. Nevarisse ürünleri yüksek çözünürlüklü dijital dosya formatındadır. Kargo bekleme derdi olmadan anında e-posta üzerinden teslim alırsınız.</p></details>
+        <details><summary>Davetiyeye kendi müziğimizi veya konumumuzu ekleyebilir miyiz?</summary><p>Evet! Full ve Mega paketlerimizde özel müzik entegrasyonu ve Google Maps konum yönlendirme butonları dahildir.</p></details>
+        <details><summary>RSVP (Katılım Yanıtları) bana nasıl ulaşacak?</summary><p>Davetlilerinizin doldurduğu katılım formları (geliyor/gelemiyor, kişi sayısı vb.) anlık olarak e-posta adresinize veya bildirilen iletişim hattına iletilir.</p></details>
+        <details><summary>Tasarımda değişiklik yapabilir miyiz? (Revizyon)</summary><p>Siz "Tamam, çok içime sindi" diyene kadar yazılar, tarihler ve renkler üzerinde sınırsız düzeltme hakkınız bulunmaktadır.</p></details>
       </div>
     </section>
     
@@ -814,6 +889,9 @@
     <div class="copyright">© 2026 Nevarisse · Tüm hakları saklıdır.</div>
   </footer>
 
+  <!-- CANLI WHATSAPP DESTEK BUTONU -->
+  <a href="https://wa.me/905000000000?text=Merhaba,%20tasarımlar%20hakkında%20bilgi%20almak%20istiyordum." class="whatsapp-btn" target="_blank" aria-label="WhatsApp Destek">💬</a>
+
   <div class="search-panel" id="searchPanel">
     <div class="modal-top"><h2>Ürün Ara</h2><button class="close" onclick="closeSearch()">×</button></div>
     <input id="searchInput" type="search" placeholder="Örn. davetiye, düğün..." oninput="runSearch()">
@@ -855,7 +933,7 @@
         <div class="field"><label>AD SOYAD</label><input id="name" required placeholder="Adınız Soyadınız"></div>
         <div class="field"><label>E-POSTA</label><input id="email" type="email" required placeholder="ornek@mail.com"></div>
         <div class="field full"><label>ETKİNLİK BİLGİLERİ</label><textarea id="details" required placeholder="Örn: Elif & Mert, 12 Eylül 2026, İstanbul..."></textarea></div>
-        <div class="field full"><label>EK NOT</label><textarea id="note" placeholder="Renk, yazı tipi veya özel isteğiniz..."></textarea></div>
+        <div class="field full"><label>EK NOT & MÜZİK/KONUM TERCİHİ</label><textarea id="note" placeholder="Renk, yazı tipi veya özel istekleriniz..."></textarea></div>
         <div class="field full"><button class="submit" type="submit">ÖDEMEYE GEÇ (SHOPIER)</button></div>
       </form>
     </div>
@@ -871,16 +949,16 @@ const mainShopierStoreUrl = "https://www.shopier.com/Nevarisse";
 const BABY_SHOWER_IMAGE = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MCAiIGhlaWdodD0iMTIwMCIgdmlld0JveD0iMCAwIDkwMCAxMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmJmNmVlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyZWVlNyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxMiIgc3RkRGV2aWF0aW9uPSIxOCIgZmxvb2Qtb3BhY2l0eT0iMC4xMiIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5MCAiIGhlaWdodD0iMTIwMCIgZmlsbD0iI2U5ZTNkYSIvPgogIDxyZWN0IHg9IjkwIiB5PSI3MCIgd2lkdGg9IjcyMCIgaGVpZ2h0PSIxMDYwIiByeD0iMTgiIGZpbGw9InVybCgjYmcpIiBmaWx0ZXI9InVybCgjc2hhZG93KSIvPgogIDxjaXJjbGUgY3g9IjE1NSIgY3k9IjE3MCIgcj0iNDYiIGZpbGw9IiNkOWJmYWUiIG9wYWNpdHk9Ii41NSIvPgogIDxjaXJjbGUgY3g9Ijc0OCIgY3k9IjIwNSIgcj0iNTgiIGZpbGw9IiNjOGQzYzMiIG9wYWNpdHk9Ii42NSIvPgogIDxjaXJjbGUgY3g9IjcxMCIgY3k9IjEwMDAiIHI9IjcwIiBmaWxsPSIjZGZjOGJkIiBvcGFjaXR5PSIuMzgiLz4KICA8cGF0aCBkPSJNMTIwIDMzMCBDMjUwIDI0MCAzNDAgMjUwIDQ1MCAzMzAgQzU2MCA0MTAgNjUwIDQwNSA3ODAgMzIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiOWEyOGUiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+CiAgPHRleHQgeD0iNDUwIiB5PSIyNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjMwIiBsZXR0ZXItc3BhY2luZz0iNyIgZmlsbD0iIzhlNzg2NiI+TkVWQVJJU1NFPC90ZXh0PgogIDx0ZXh0IHg9IjQ1MCIgeT0iMzkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzZmNjU1YyI+QkFCWSBTSE9XRVI8L3RleHQ+CiAgPGxpbmUgeDE9IjI3NSIgeTE9IjQzNSIgeDI9IjYyNSIgeTI9IjQzNSIgc3Ryb2tlPSIjYjlhMjhlIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI0NTAiIHk9IjUxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGxldHRlci1zcGFjaW5nPSI0IiBmaWxsPSIjOGE4MTc4Ij5TRVZHxLBZTEUgSEFaSVJMQU5BTjwvdGV4dD4KICA8dGV4dCB4PSI0NTAiIHk9IjU1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGxldHRlci1zcGFjaW5nPSI0IiBmaWxsPSIjOGE4MTc4Ij7DllpFTCBHw5xOw5xNw5xaRSBEQVZFVEzEsFPEsE7EsFo8L3RleHQ+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDUwIDY5MCkiPgogICAgPHBhdGggZD0iTTAgLTkyIEMtMzAgLTE0NSAtMTA1IC0xMzAgLTEwNSAtNTUgQy0xMDUgOCAtNDggNTUgMCAxMDUgQzQ4IDU1IE0xMDUgOCAxMDUgLTU1IEMxMDUgLTEzMCAzMCAtMTQ1IDAgLTkyWiIgZmlsbD0iI2Q5YmZhZSIgb3BhY2l0eT0iLjc1Lz4KICAgIDxwYXRoIGQ9Ik0tMTIgLTUgQy0zNSAtNTUgLTEyIC05NSAwIC0xMTIgQzEyIC05NSAzNSAtNTUgMTIgLTUgQzcgNyAtNyA3IC0xMiAtNVoiIGZpbGw9IiNmNmVlZTYiLz4KICA8L2c+CiAgPHRleHQgeD0iNDUwIiB5PSI5kx0IHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM0IiBmaWxsPSIjNzY2YjYxIj5NaW5payBtdWNpemVtaXppPC90ZXh0PgogIDx0ZXh0IHg9IjQ1MCIgeT0iOTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIzNCIgZmlsbD0iIzc2NmI2MSI+YmlybGlrdGUga3V0bGF5YWzEsW0uPC90ZXh0PgogIDx0ZXh0IHg9IjQ1MCIgeT0iMTAzNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjOWE4ZDgwIj5UQVLEsEggwrcgU0FBVCDCtyBNRUtBTjwvdGV4dD4KICA8dGV4dCB4PSI0NTAiIHk9IjEwODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmaWxsPSIjYTU5YTkwIj5LxLDFnsSwU0VMTEXFnlTEsFLEsExFQsSwTMSwUiBExLBKxLBUQUwgREFWRVTEsFlFPC90ZXh0Pgo8L3N2Zz4K";
 
 const products = [
-  {id:1,cat:'wedding',tag:'Düğün',name:'Gri & Platin Düğün Davetiyesi',desc:'Grafit gri ve platin detaylarıyla hazırlanmış, isim ve etkinlik bilgilerinize göre kişiselleştirilen dijital düğün davetiyesi.',price:299,image:'Nevarisse Urunler/zeynep-emir-siyah-altin-davetiye-onizleme.svg'},
-  {id:2,cat:'wedding',tag:'Düğün',name:'Düğün Davetiye Seti',desc:'Düğün davetiyenizi tamamlayan davetiye, RSVP ve etkinlik detay kartlarından oluşan uyumlu dijital set.',price:549,image:'Nevarisse Urunler/romantik-davetiye.svg'},
-  {id:4,cat:'wedding',tag:'Düğün',name:'Düğün Karşılama Panosu',desc:'Düğün girişinde misafirlerinizi karşılamak için hazırlanan, etkinlik bilgilerinize göre kişiselleştirilen dijital karşılama panosu.',price:249},
-  {id:6,cat:'engagement',tag:'Nişan & Kına',name:'Kına & Nişan Seti',desc:'Nişan veya kına gecenizi tamamlamak için davetiye, masa isim kartı ve karşılama tasarımından oluşan uyumlu dijital set.',price:549},
-  {id:7,cat:'engagement',tag:'Nişan & Kına',name:'Masa İsim Kartları',desc:'Misafirlerinize özel isimlerle hazırlanan, masa düzeninizi tamamlayan zarif dijital isim kartları.',price:199},
-  {id:8,cat:'birthday',tag:'Doğum Günü',name:'Doğum Günü Davetiyesi',desc:'İsim, yaş, tarih, saat ve etkinlik bilgilerinize göre kişiselleştirilen, şık dijital doğum günü davetiyesi.',price:249,image:'Nevarisse Urunler/dogum-gunu-davetiye.svg'},
-  {id:9,cat:'birthday',tag:'Doğum Günü',name:'Doğum Günü Koleksiyonu',desc:'Doğum günü kutlamanızı bir bütün halinde tamamlayan davetiye, menü ve karşılama tasarımlarından oluşan dijital koleksiyon.',price:449},
-  {id:10,cat:'baby',tag:'Bebek Partisi',name:'Baby Shower Davetiyesi',desc:'İsim, tarih, saat ve etkinlik bilgilerinize göre kişiselleştirilen, zarif dijital baby shower davetiyesi.',price:249,image:BABY_SHOWER_IMAGE},
-  {id:11,cat:'baby',tag:'Bebek Partisi',name:'Baby Shower Oyun Kartları',desc:'Baby shower kutlamasında misafirlerinizle oynayabileceğiniz, etkinliğinize uyumlu dijital oyun kartları.',price:199},
-  {id:12,cat:'baby',tag:'Bebek Partisi',name:'Baby Shower Karşılama Panosu',desc:'Baby shower girişinde misafirlerinizi karşılamak için hazırlanan, etkinlik bilgilerinize göre kişiselleştirilen dijital karşılama panosu.',price:249,image:'Nevarisse Urunler/baby-shower-karsilama-panosu.png'}
+  {id:1,cat:'wedding',tag:'Düğün',name:'Gri & Platin Düğün Davetiyesi',desc:'Grafit gri ve platin detaylarıyla hazırlanmış, isim ve etkinlik bilgilerinize göre kişiselleştirilen dijital düğün davetiyesi.',price:399,image:'Nevarisse Urunler/zeynep-emir-siyah-altin-davetiye-onizleme.svg'},
+  {id:2,cat:'wedding',tag:'Düğün',name:'Düğün Davetiye Seti',desc:'Düğün davetiyenizi tamamlayan davetiye, RSVP ve etkinlik detay kartlarından oluşan uyumlu dijital set.',price:699,image:'Nevarisse Urunler/romantik-davetiye.svg'},
+  {id:4,cat:'wedding',tag:'Düğün',name:'Düğün Karşılama Panosu',desc:'Düğün girişinde misafirlerinizi karşılamak için hazırlanan, etkinlik bilgilerinize göre kişiselleştirilen dijital karşılama panosu.',price:349},
+  {id:6,cat:'engagement',tag:'Nişan & Kına',name:'Kına & Nişan Seti',desc:'Nişan veya kına gecenizi tamamlamak için davetiye, masa isim kartı ve karşılama tasarımından oluşan uyumlu dijital set.',price:699},
+  {id:7,cat:'engagement',tag:'Nişan & Kına',name:'Masa İsim Kartları',desc:'Misafirlerinize özel isimlerle hazırlanan, masa düzeninizi tamamlayan zarif dijital isim kartları.',price:249},
+  {id:8,cat:'birthday',tag:'Doğum Günü',name:'Doğum Günü Davetiyesi',desc:'İsim, yaş, tarih, saat ve etkinlik bilgilerinize göre kişiselleştirilen, şık dijital doğum günü davetiyesi.',price:349,image:'Nevarisse Urunler/dogum-gunu-davetiye.svg'},
+  {id:9,cat:'birthday',tag:'Doğum Günü',name:'Doğum Günü Koleksiyonu',desc:'Doğum günü kutlamanızı bir bütün halinde tamamlayan davetiye, menü ve karşılama tasarımlarından oluşan dijital koleksiyon.',price:599},
+  {id:10,cat:'baby',tag:'Bebek Partisi',name:'Baby Shower Davetiyesi',desc:'İsim, tarih, saat ve etkinlik bilgilerinize göre kişiselleştirilen, zarif dijital baby shower davetiyesi.',price:349,image:BABY_SHOWER_IMAGE},
+  {id:11,cat:'baby',tag:'Bebek Partisi',name:'Baby Shower Oyun Kartları',desc:'Baby shower kutlamasında misafirlerinizle oynayabileceğiniz, etkinliğinize uyumlu dijital oyun kartları.',price:249},
+  {id:12,cat:'baby',tag:'Bebek Partisi',name:'Baby Shower Karşılama Panosu',desc:'Baby shower girişinde misafirlerinizi karşılamak için hazırlanan, etkinlik bilgilerinize göre kişiselleştirilen dijital karşılama panosu.',price:349,image:'Nevarisse Urunler/baby-shower-karsilama-panosu.png'}
 ];
 
 let cart = JSON.parse(localStorage.getItem('nevarisse_cart') || '[]');
@@ -910,6 +988,7 @@ function renderProducts(filter='all'){
     <article class="product" data-category="${p.cat}">
       <div class="product-art" role="button" tabindex="0" aria-label="${p.name} ürün detayını aç" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct(${p.id})}">
         ${index<6 ? '<span class="new-tag">YENİ</span>' : ''}
+        <span class="mobile-badge">📱 Mobil Uyumlu</span>
         ${p.image ? `<img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy" onerror="handleImageError(this, '${p.name.replace(/'/g, "\\'")}')">` : art(p.name)}
       </div>
       <div class="product-body">
