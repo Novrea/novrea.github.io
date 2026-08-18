@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nevarisse | Düğün & Etkinlik Tasarımları</title>
   <meta name="description" content="Düğün, nişan, kına, doğum günü, baby shower ve özel günler için zarif ve kişiselleştirilebilir dijital tasarımlar.">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+  
+  <!-- YENİ EDİTORYAL FONT YÜKLEME LİNKİ -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <style>
     :root{
       --cream:#f5eee5;
       --cream2:#eee3d7;
@@ -28,7 +30,7 @@
     body{
       background:#fff;
       color:var(--text);
-      font-family:"Montserrat",Arial,sans-serif;
+      font-family:'Plus Jakarta Sans',sans-serif;
       line-height:1.5;
     }
     a{text-decoration:none;color:inherit}
@@ -67,18 +69,18 @@
       gap:25px;
     }
     .brand{
-      font-family:"Cormorant Garamond",serif;
-      font-size:37px;
-      letter-spacing:7px;
+      font-family:'Cinzel Decorative',serif !important;
+      font-size:30px;
+      letter-spacing:5px;
       line-height:.85;
       white-space:nowrap;
     }
     .brand small{
       display:block;
       text-align:center;
-      font:9px "Montserrat",Arial,sans-serif;
+      font:9px 'Plus Jakarta Sans',sans-serif;
       letter-spacing:3px;
-      margin-top:12px;
+      margin-top:10px;
       color:#65584c;
     }
     nav{
@@ -105,7 +107,7 @@
       right:-7px;top:-6px;
       width:17px;height:17px;border-radius:50%;
       background:var(--dark);color:#fff;
-      font:9px Arial,sans-serif;
+      font:9px 'Plus Jakarta Sans',sans-serif;
       display:grid;place-items:center;
     }
 
@@ -131,8 +133,11 @@
       margin-bottom:13px;
     }
     .hero h1{
-      font:500 clamp(45px,4.5vw,65px)/.92 "Cormorant Garamond",serif;
-      letter-spacing:.5px;
+      font-family:'Cinzel Decorative',serif !important;
+      font-size:clamp(32px,3.2vw,50px);
+      line-height:1.15;
+      letter-spacing:1px;
+      font-weight:600;
     }
     .hero h1 em{font-style:italic;font-weight:400}
     .gold-line{
@@ -140,7 +145,8 @@
       margin:20px 0;
     }
     .hero p{
-      font:18px/1.5 "Cormorant Garamond",serif;
+      font-size:15px;
+      line-height:1.6;
       max-width:430px;
       color:#4f4236;
     }
@@ -153,7 +159,7 @@
       border:0;
       font-size:11px;
       font-weight:700;
-      letter-spacing:1px;
+      letter-spacing:2px;
     }
     .hero-button:hover{background:var(--gold)}
 
@@ -184,12 +190,12 @@
     }
     .hero-invite{
       position:absolute;
-      width:218px;height:290px;
+      width:225px;height:295px;
       left:34%;top:38px;
       z-index:2;
       background:#fffdf8;
       border:1px solid #bba58a;
-      padding:35px 24px;
+      padding:30px 20px;
       text-align:center;
       transform:rotate(-4deg);
       box-shadow:0 15px 30px rgba(67,49,35,.12);
@@ -201,10 +207,13 @@
     .hero-invite:after{right:9px;bottom:7px;transform:rotate(180deg)}
     .hero-invite small{font-size:8px;letter-spacing:3px}
     .hero-invite h2{
-      font:500 30px/1.05 "Cormorant Garamond",serif;
-      margin:17px 0 10px;
+      font-family:'Cinzel Decorative',serif !important;
+      font-size:22px;
+      line-height:1.2;
+      margin:14px 0 10px;
+      letter-spacing:1px;
     }
-    .hero-invite p{font:12px/1.7 "Cormorant Garamond",serif}
+    .hero-invite p{font-size:11px;line-height:1.6}
     .flower{
       position:absolute;
       color:#b7aa8d;
@@ -259,8 +268,9 @@
       margin-bottom:24px;
     }
     .section-title h2{
-      font:500 22px "Cormorant Garamond",serif;
-      letter-spacing:5px;
+      font-family:'Cinzel Decorative',serif !important;
+      font-size:20px;
+      letter-spacing:3px;
       text-transform:uppercase;
     }
     .ornament{
@@ -281,7 +291,7 @@
       color:var(--text);
       border-radius:999px;
       padding:8px 14px;
-      font:600 10px Arial,sans-serif;
+      font:600 10px 'Plus Jakarta Sans',sans-serif;
     }
     .filter.active,.filter:hover{
       background:var(--dark);
@@ -321,7 +331,7 @@
     .mobile-badge {
       position: absolute; right: 7px; top: 7px;
       background: rgba(51, 40, 31, 0.85); color: #fff;
-      padding: 3px 6px; font: 8px Arial, sans-serif;
+      padding: 3px 6px; font: 8px 'Plus Jakarta Sans', sans-serif;
       border-radius: 4px; backdrop-filter: blur(2px); z-index: 2;
     }
 
@@ -336,31 +346,33 @@
     .mini-card-inner{width:100%}
     .mini-card small{
       display:block;
-      font:6px/1.4 Arial,sans-serif;
+      font:6px/1.4 'Plus Jakarta Sans',sans-serif;
       letter-spacing:1.5px;
       color:#796a5b;
     }
     .mini-card h3{
-      font:500 18px/1.05 "Cormorant Garamond",serif;
+      font-family:'Cinzel Decorative',serif !important;
+      font-size:14px;
+      line-height:1.2;
       margin:11px 0;
     }
     .new-tag{
       position:absolute;left:7px;top:7px;
       background:var(--gold);color:#fff;
-      padding:4px 6px;font:8px Arial,sans-serif;
+      padding:4px 6px;font:8px 'Plus Jakarta Sans',sans-serif;
       letter-spacing:1px;
       z-index:2;
     }
     .product-body{padding:10px 11px 11px}
     .product-tag{
-      font:8px Arial,sans-serif;
+      font:8px 'Plus Jakarta Sans',sans-serif;
       color:var(--gold);
       text-transform:uppercase;
       letter-spacing:1px;
     }
     .product-body h3{
       font-size:11px;
-      font-weight:500;
+      font-weight:600;
       margin:3px 0 5px;
       min-height:31px;
     }
@@ -380,7 +392,7 @@
       align-items:center;
       margin-top:6px;
     }
-    .price{font:600 12px Arial,sans-serif}
+    .price{font:600 12px 'Plus Jakarta Sans',sans-serif}
     .add{
       width:31px;height:31px;
       border:1px solid #decfbd;
@@ -427,7 +439,7 @@
       border: 1px solid var(--line);
     }
     .review-stars { color: var(--gold); font-size: 14px; margin-bottom: 8px; }
-    .review-text { font: italic 13px/1.6 "Cormorant Garamond", serif; color: var(--text); }
+    .review-text { font-style: italic; font-size:13px; line-height:1.6; color: var(--text); }
     .review-author { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 12px; text-transform: uppercase; }
 
     /* HAKKIMIZDA */
@@ -437,22 +449,26 @@
       padding:30px 45px;
       background:var(--cream);
       display:grid;
-      grid-template-columns:170px 1fr 270px;
+      grid-template-columns:190px 1fr 270px;
       gap:30px;
       align-items:center;
       overflow:hidden;
     }
     .about h2{
-      font:500 28px "Cormorant Garamond",serif;
+      font-family:'Cinzel Decorative',serif !important;
+      font-size:24px;
       letter-spacing:3px;
     }
     .about p{
-      font:15px/1.8 "Cormorant Garamond",serif;
+      font-size:14px;
+      line-height:1.7;
       color:#5d5044;
     }
     .about .quote{
       text-align:right;
-      font:italic 18px "Cormorant Garamond",serif;
+      font-family:'Cinzel Decorative',serif !important;
+      font-size:15px;
+      line-height:1.4;
     }
 
     /* SSS */
@@ -481,8 +497,9 @@
       gap:30px;
     }
     footer h3{
-      font:500 25px "Cormorant Garamond",serif;
-      letter-spacing:4px;
+      font-family:'Cinzel Decorative',serif !important;
+      font-size:20px;
+      letter-spacing:3px;
       margin-bottom:10px;
     }
     footer h4{font-size:10px;letter-spacing:1px;margin-bottom:9px}
@@ -513,15 +530,15 @@
       display:flex;justify-content:space-between;align-items:center;
       padding-bottom:15px;border-bottom:1px solid var(--line)
     }
-    .drawer-head h2{font:500 30px "Cormorant Garamond",serif}
+    .drawer-head h2{font-family:'Cinzel Decorative',serif !important;font-size:22px}
     .close{border:0;background:transparent;font-size:28px}
     #cartItems{flex:1;overflow:auto;padding:10px 0}
     .cart-item{
       display:grid;grid-template-columns:1fr auto;gap:10px;
       padding:15px 0;border-bottom:1px solid var(--line)
     }
-    .cart-item h4{font:500 18px "Cormorant Garamond",serif}
-    .cart-item p{font:11px Arial,sans-serif;color:var(--muted)}
+    .cart-item h4{font-size:14px;font-weight:600}
+    .cart-item p{font-size:11px;color:var(--muted)}
     .qty{display:flex;align-items:center;gap:8px;margin-top:7px}
     .qty button{
       width:28px;height:28px;border:1px solid var(--line);
@@ -532,7 +549,7 @@
     .total{border-top:1px solid var(--line);padding-top:16px}
     .total-row{
       display:flex;justify-content:space-between;
-      font:bold 15px Arial,sans-serif;margin-bottom:14px
+      font:bold 15px 'Plus Jakarta Sans',sans-serif;margin-bottom:14px
     }
     .checkout{
       width:100%;padding:13px;border:0;
@@ -553,11 +570,11 @@
     .product-preview{margin:18px 0;background:var(--soft);border-radius:14px;overflow:hidden}
     .product-preview img{display:block;width:100%;max-height:58vh;object-fit:contain}
     .product-preview .mini-card{width:64%;height:360px;margin:24px auto}
-    .product-details h3{font:500 32px/1.05 "Cormorant Garamond",serif}
+    .product-details h3{font-family:'Cinzel Decorative',serif !important;font-size:24px;line-height:1.2}
     .product-details p{margin-top:9px;color:var(--muted);font-size:12px}
     .product-details .product-foot{margin-top:16px}
     .modal-top{display:flex;justify-content:space-between;align-items:center}
-    .modal-card h2{font:500 32px "Cormorant Garamond",serif}
+    .modal-card h2{font-family:'Cinzel Decorative',serif !important;font-size:24px}
     .notice{
       background:var(--soft);padding:11px;border-radius:12px;
       margin-top:13px;font-size:11px;color:#65594f
@@ -567,7 +584,7 @@
     }
     .field{display:flex;flex-direction:column;gap:5px}
     .field.full{grid-column:1/-1}
-    label{font:bold 9px Arial,sans-serif;color:#665b53}
+    label{font:bold 9px 'Plus Jakarta Sans',sans-serif;color:#665b53}
     input,textarea{
       border:1px solid var(--line);background:#fff;border-radius:10px;
       padding:11px;outline:none;font-size:12px
@@ -588,7 +605,7 @@
     @media(max-width:800px){
       .topbar span:nth-child(2){display:none}
       .nav{padding:15px 20px;flex-wrap:wrap}
-      .brand{font-size:29px}
+      .brand{font-size:24px}
       nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start;padding-bottom:3px}
       .hero{grid-template-columns:1fr}
       .hero-copy{min-height:390px;padding:48px 8%}
@@ -604,7 +621,7 @@
       .product-grid{grid-template-columns:repeat(2,1fr);gap:10px}
       .product-art{height:160px}
       .features{grid-template-columns:1fr}
-      .hero h1{font-size:45px}
+      .hero h1{font-size:32px}
       .hero-invite{left:29%}
       .hero-card-shadow{left:24%}
       .form-grid{grid-template-columns:1fr}
@@ -624,13 +641,13 @@
     .search-result{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;cursor:pointer}
     .search-result strong{font-size:12px}.search-result span{display:block;font-size:10px;color:var(--muted);margin-top:3px}
     .legal{max-width:900px;margin:0 auto;padding:45px 24px}
-    .legal h2{font:500 30px "Cormorant Garamond",serif;letter-spacing:2px;margin-bottom:14px}
+    .legal h2{font-family:'Cinzel Decorative',serif !important;font-size:22px;letter-spacing:2px;margin-bottom:14px}
     .legal p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:12px}
     .package-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 4.2%}
     .package-card{border:1px solid var(--line);background:#fff;padding:25px;box-shadow:0 5px 16px rgba(63,45,32,.05);position:relative;border-radius:8px;}
     .package-card.popular{border:2px solid var(--gold);}
     .package-card .pop-tag{position:absolute;top:-12px;right:15px;background:var(--gold);color:#fff;font-size:8px;font-weight:700;padding:4px 8px;border-radius:4px;letter-spacing:1px;}
-    .package-card h3{font:500 25px "Cormorant Garamond",serif;margin-bottom:7px}
+    .package-card h3{font-family:'Cinzel Decorative',serif !important;font-size:20px;margin-bottom:7px}
     .package-card p{font-size:11px;color:var(--muted);min-height:45px;line-height:1.6}
     .package-card .price{display:block;margin:15px 0;font-size:18px;color:var(--dark)}
     .package-card button{width:100%;border:0;background:var(--dark);color:#fff;padding:12px 13px;font-size:10px;font-weight:700;letter-spacing:1px}
