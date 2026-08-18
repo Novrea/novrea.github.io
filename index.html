@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nevarisse | Düğün & Etkinlik Tasarımları</title>
-  <meta name="description" content="Düğün, nişan, kına, doğum günü, baby shower ve özel günler için zarif dijital tasarımlar.">
+  <meta name="description" content="Düğün, nişan, kına, doğum günü, baby shower ve özel günler için zarif ve kişiselleştirilebilir dijital tasarımlar.">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
 
@@ -592,6 +592,8 @@
     .legal{max-width:900px;margin:0 auto;padding:45px 24px}
     .legal h2{font:500 30px "Cormorant Garamond",serif;letter-spacing:2px;margin-bottom:14px}
     .legal p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:12px}
+    .custom-intro{letter-spacing:.2px}
+    .custom-intro strong{color:var(--gold)}
     .package-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 4.2%}
     .package-card{border:1px solid var(--line);background:#fff;padding:20px;box-shadow:0 5px 16px rgba(63,45,32,.05)}
     .package-card h3{font:500 23px "Cormorant Garamond",serif;margin-bottom:7px}
@@ -622,7 +624,7 @@
         <a href="#nisan">Nişan & Kına</a>
         <a href="#dogum">Doğum Günü</a>
         <a href="#baby">Bebek Partisi</a>
-        <a href="#duvar-kagitlari">Duvar Kağıtları</a>
+        <a href="#urunler">✨ Kişiye Özel</a>
         <a href="#paketler">Paketler</a>
         <a href="#iletisim">İletişim</a>
       </nav>
@@ -641,7 +643,7 @@
         <div class="eyebrow">Nevarisse Event Design Studio</div>
         <h1>Hayalinizdeki<br><em>anları tasarlıyoruz.</em></h1>
         <div class="gold-line"></div>
-        <p>Düğün, nişan, kına, doğum günü ve tüm özel anlarınız için zarif, modern ve size özel dijital tasarımlar.</p>
+        <p>Düğün, nişan, kına, doğum günü, baby shower ve tüm özel anlarınız için zarif, modern ve kişiselleştirilebilir dijital tasarımlar.</p>
         <a class="hero-button" href="#urunler">ALIŞVERİŞE BAŞLA &nbsp; →</a>
       </div>
 
@@ -664,8 +666,7 @@
       <a class="category" href="#nisan"><div class="category-icon">💎</div><div><strong>NİŞAN & KINA</strong><span>Nişan ve kına gecesi</span></div></a>
       <a class="category" href="#dogum"><div class="category-icon">🎂</div><div><strong>DOĞUM GÜNÜ</strong><span>Doğum günü tasarımları</span></div></a>
       <a class="category" href="#baby"><div class="category-icon">🍼</div><div><strong>BEBEK PARTİSİ</strong><span>Baby shower ürünleri</span></div></a>
-      <a class="category" href="#davetiyeler"><div class="category-icon">💌</div><div><strong>DAVETİYE</strong><span>Davetiye koleksiyonu</span></div></a>
-      <a class="category" href="#duvar-kagitlari"><div class="category-icon">📱</div><div><strong>DUVAR KAĞITLARI</strong><span>PC & telefon tasarımları</span></div></a>
+      <a class="category" href="#urunler"><div class="category-icon">✨</div><div><strong>KİŞİYE ÖZEL</strong><span>Size özel hazırlanan tasarımlar</span></div></a>
       <a class="category" href="#paketler"><div class="category-icon">🎁</div><div><strong>PAKETLER</strong><span>Avantajlı paketler</span></div></a>
     </div>
 
@@ -681,8 +682,6 @@
         <button class="filter" data-filter="engagement">Nişan & Kına</button>
         <button class="filter" data-filter="birthday">Doğum Günü</button>
         <button class="filter" data-filter="baby">Bebek Partisi</button>
-        <button class="filter" data-filter="wallpaper">Duvar Kağıtları</button>
-        <button class="filter" data-filter="other">Diğer Ürünler</button>
       </div>
 
       <div class="product-grid" id="productGrid"></div>
@@ -705,7 +704,7 @@
 
     <section class="about" id="hakkimizda">
       <h2>NEVARISSE</h2>
-      <p>Özel anlarınız için zarif, modern ve zamansız dijital tasarımlar üretiyoruz. Hayalinizdeki davetiyeyi birlikte tasarlayalım ve güzel anılarınızı şık bir dokunuşla tamamlayalım.</p>
+      <p>Özel anlarınız için zarif, modern ve zamansız dijital tasarımlar hazırlıyoruz. Davetiye, karşılama panosu, masa isim kartları ve kutlama setlerini aynı estetik çizgide buluşturarak özel gününüzü bir bütün olarak tasarlıyoruz.</p>
       <div class="quote">“En güzel anlar,<br>özenle tasarlanır.”</div>
     </section>
 
@@ -717,27 +716,27 @@
       <div class="package-grid">
         <div class="package-card">
           <h3>Düğün Paketi</h3>
-          <p>Dijital davetiye, RSVP kartı, detay kartı ve karşılama tasarımı.</p>
-          <span class="price">699 TL</span>
-          <button onclick="addPackageToCart('Düğün Paketi',699)">PAKETE EKLE</button>
+          <p>Düğün Davetiye Seti ve Düğün Karşılama Panosu ile davet ve karşılama tasarımınızı tek pakette tamamlayın.</p>
+          <span class="price">899 TL</span>
+          <button onclick="addPackageToCart('Düğün Paketi',899)">PAKETE EKLE</button>
         </div>
         <div class="package-card">
-          <h3>Nişan & Kına</h3>
-          <p>Davetiyeniz, masa isim kartları ve karşılama tasarımı birlikte.</p>
-          <span class="price">649 TL</span>
-          <button onclick="addPackageToCart('Nişan & Kına Paketi',649)">PAKETE EKLE</button>
+          <h3>Nişan & Kına Paketi</h3>
+          <p>Kına & Nişan Seti ve Masa İsim Kartları ile masa düzeninizi ve karşılama alanınızı uyumlu şekilde tamamlayın.</p>
+          <span class="price">999 TL</span>
+          <button onclick="addPackageToCart('Nişan & Kına Paketi',999)">PAKETE EKLE</button>
         </div>
         <div class="package-card">
-          <h3>Doğum Günü</h3>
-          <p>Davetiyeye ek olarak menü ve hoş geldiniz tasarımını içerir.</p>
-          <span class="price">599 TL</span>
-          <button onclick="addPackageToCart('Doğum Günü Paketi',599)">PAKETE EKLE</button>
+          <h3>Doğum Günü Paketi</h3>
+          <p>Doğum Günü Davetiyesi ve Doğum Günü Koleksiyonu ile kutlamanız için uyumlu dijital tasarımlar.</p>
+          <span class="price">749 TL</span>
+          <button onclick="addPackageToCart('Doğum Günü Paketi',749)">PAKETE EKLE</button>
         </div>
         <div class="package-card">
-          <h3>Baby Shower</h3>
-          <p>Davetiyeye ek olarak oyun kartları ve karşılama tasarımı.</p>
-          <span class="price">579 TL</span>
-          <button onclick="addPackageToCart('Baby Shower Paketi',579)">PAKETE EKLE</button>
+          <h3>Baby Shower Paketi</h3>
+          <p>Baby Shower Davetiyesi, Baby Shower Oyun Kartları ve Baby Shower Karşılama Panosu ile kutlamanızı tamamlayın.</p>
+          <span class="price">749 TL</span>
+          <button onclick="addPackageToCart('Baby Shower Paketi',749)">PAKETE EKLE</button>
         </div>
       </div>
     </section>
@@ -806,7 +805,7 @@
       <h4>ALIŞVERİŞ</h4>
       <a href="#urunler">Tüm Ürünler</a>
       <a href="#paketler">Paketler</a>
-      <a href="#davetiyeler">Davetiye</a>
+            <a href="#urunler">✨ Kişiye Özel Tasarımlar</a>
       <a href="#gizlilik">Gizlilik</a>
       <a href="#kosullar">Kullanım Koşulları</a>
       <a href="#iade">İade / İptal</a>
@@ -874,19 +873,19 @@
 
 <script>
 const mainShopierStoreUrl = "https://www.shopier.com/Nevarisse";
+const BABY_SHOWER_IMAGE = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMTIwMCIgdmlld0JveD0iMCAwIDkwMCAxMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmJmNmVlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyZWVlNyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxMiIgc3RkRGV2aWF0aW9uPSIxOCIgZmxvb2Qtb3BhY2l0eT0iMC4xMiIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iMTIwMCIgZmlsbD0iI2U5ZTNkYSIvPgogIDxyZWN0IHg9IjkwIiB5PSI3MCIgd2lkdGg9IjcyMCIgaGVpZ2h0PSIxMDYwIiByeD0iMTgiIGZpbGw9InVybCgjYmcpIiBmaWx0ZXI9InVybCgjc2hhZG93KSIvPgogIDxjaXJjbGUgY3g9IjE1NSIgY3k9IjE3MCIgcj0iNDYiIGZpbGw9IiNkOWJmYWUiIG9wYWNpdHk9Ii41NSIvPgogIDxjaXJjbGUgY3g9Ijc0OCIgY3k9IjIwNSIgcj0iNTgiIGZpbGw9IiNjOGQzYzMiIG9wYWNpdHk9Ii42NSIvPgogIDxjaXJjbGUgY3g9IjcxMCIgY3k9IjEwMDAiIHI9IjcwIiBmaWxsPSIjZGZjOGJkIiBvcGFjaXR5PSIuMzgiLz4KICA8cGF0aCBkPSJNMTIwIDMzMCBDMjUwIDI0MCAzNDAgMjUwIDQ1MCAzMzAgQzU2MCA0MTAgNjUwIDQwNSA3ODAgMzIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiOWEyOGUiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+CiAgPHRleHQgeD0iNDUwIiB5PSIyNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjMwIiBsZXR0ZXItc3BhY2luZz0iNyIgZmlsbD0iIzhlNzg2NiI+TkVWQVJJU1NFPC90ZXh0PgogIDx0ZXh0IHg9IjQ1MCIgeT0iMzkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzZmNjU1YyI+QkFCWSBTSE9XRVI8L3RleHQ+CiAgPGxpbmUgeDE9IjI3NSIgeTE9IjQzNSIgeDI9IjYyNSIgeTI9IjQzNSIgc3Ryb2tlPSIjYjlhMjhlIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI0NTAiIHk9IjUxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGxldHRlci1zcGFjaW5nPSI0IiBmaWxsPSIjOGE4MTc4Ij5TRVZHxLBZTEUgSEFaSVJMQU5BTjwvdGV4dD4KICA8dGV4dCB4PSI0NTAiIHk9IjU1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGxldHRlci1zcGFjaW5nPSI0IiBmaWxsPSIjOGE4MTc4Ij7DllpFTCBHw5xOw5xNw5xaRSBEQVZFVEzEsFPEsE7EsFo8L3RleHQ+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDUwIDY5MCkiPgogICAgPHBhdGggZD0iTTAgLTkyIEMtMzAgLTE0NSAtMTA1IC0xMzAgLTEwNSAtNTUgQy0xMDUgOCAtNDggNTUgMCAxMDUgQzQ4IDU1IDEwNSA4IDEwNSAtNTUgQzEwNSAtMTMwIDMwIC0xNDUgMCAtOTJaIiBmaWxsPSIjZDliZmFlIiBvcGFjaXR5PSIuNzUiLz4KICAgIDxwYXRoIGQ9Ik0tMTIgLTUgQy0zNSAtNTUgLTEyIC05NSAwIC0xMTIgQzEyIC05NSAzNSAtNTUgMTIgLTUgQzcgNyAtNyA3IC0xMiAtNVoiIGZpbGw9IiNmNmVlZTYiLz4KICA8L2c+CiAgPHRleHQgeD0iNDUwIiB5PSI5MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM0IiBmaWxsPSIjNzY2YjYxIj5NaW5payBtdWNpemVtaXppPC90ZXh0PgogIDx0ZXh0IHg9IjQ1MCIgeT0iOTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIzNCIgZmlsbD0iIzc2NmI2MSI+YmlybGlrdGUga3V0bGF5YWzEsW0uPC90ZXh0PgogIDx0ZXh0IHg9IjQ1MCIgeT0iMTAzNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjOWE4ZDgwIj5UQVLEsEggwrcgU0FBVCDCtyBNRUtBTjwvdGV4dD4KICA8dGV4dCB4PSI0NTAiIHk9IjEwODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmaWxsPSIjYTU5YTkwIj5LxLDFnsSwU0VMTEXFnlTEsFLEsExFQsSwTMSwUiBExLBKxLBUQUwgREFWRVTEsFlFPC90ZXh0Pgo8L3N2Zz4K";
+
 const products = [
-  {id:1,cat:'wedding',tag:'Düğün',name:'Ece & Harun Gri Düğün Davetiyesi',desc:'Grafit gri ve platin detaylı, zarif dijital düğün davetiyesi.',price:249,image:'Nevarisse Urunler/zeynep-emir-siyah-altin-davetiye-onizleme.svg'},
-  {id:2,cat:'wedding',tag:'Düğün',name:'Minimal Düğün Davetiye Seti',desc:'Davetiye, RSVP ve detay kartlarından oluşan sade set.',price:399},
-  {id:3,cat:'wallpaper',tag:'Duvar Kağıdı',name:'Lila Dalga Duvar Kağıdı',desc:'Yumuşak lila tonlarında estetik dijital duvar kağıdı.',price:149,image:'Nevarisse Urunler/lila-dalga-duvar-kagidi.svg'},
-  {id:4,cat:'wedding',tag:'Düğün',name:'Zarif Karşılama Panosu',desc:'Düğün girişinde kullanılmak üzere hazırlanan zarif tasarım.',price:179},
-  {id:5,cat:'wallpaper',tag:'Duvar Kağıdı',name:'Pembe Bloom Duvar Kağıdı',desc:'Pastel pembe tonlarında modern ve romantik duvar kağıdı.',price:99,image:'Nevarisse Urunler/pembe-bloom-duvar-kagidi.svg'},
-  {id:6,cat:'engagement',tag:'Nişan & Kına',name:'Kına Gecesi Seti',desc:'Davetiye, masa kartı ve karşılama tasarımından oluşan set.',price:449},
-  {id:7,cat:'engagement',tag:'Nişan & Kına',name:'Masa İsim Kartları Seti',desc:'Misafir masaları için zarif isim kartı seti.',price:129},
-  {id:8,cat:'birthday',tag:'Doğum Günü',name:'Doğum Günü Davetiyesi',desc:'Neşeli ve kişiselleştirilebilir dijital doğum günü davetiyesi.',price:199,image:'Nevarisse Urunler/dogum-gunu-davetiye.svg'},
-  {id:9,cat:'birthday',tag:'Doğum Günü',name:'Doğum Günü Parti Seti',desc:'Davetiye, menü ve hoş geldiniz tasarımlarından oluşan parti seti.',price:399},
-  {id:10,cat:'baby',tag:'Bebek Partisi',name:'Bebek Partisi Davetiyesi',desc:'Sade ve tatlı dijital bebek partisi davetiyesi.',price:229},
-  {id:11,cat:'baby',tag:'Bebek Partisi',name:'Bebek Partisi Oyun Kartları',desc:'Etkinlikte kullanabileceğiniz eğlenceli dijital oyun kartları.',price:179},
-  {id:12,cat:'baby',tag:'Bebek Partisi',name:'Zarif Bebek Karşılama Panosu',desc:'Bebek partisi için şık ve sade karşılama panosu.',price:179}
+  {id:1,cat:'wedding',tag:'Düğün',name:'Gri & Platin Düğün Davetiyesi',desc:'Grafit gri ve platin detaylarıyla hazırlanmış, isim ve etkinlik bilgilerinize göre kişiselleştirilen dijital düğün davetiyesi.',price:299,image:'Nevarisse Urunler/zeynep-emir-siyah-altin-davetiye-onizleme.svg'},
+  {id:2,cat:'wedding',tag:'Düğün',name:'Düğün Davetiye Seti',desc:'Düğün davetiyenizi tamamlayan davetiye, RSVP ve etkinlik detay kartlarından oluşan uyumlu dijital set.',price:549},
+  {id:4,cat:'wedding',tag:'Düğün',name:'Düğün Karşılama Panosu',desc:'Düğün girişinde misafirlerinizi karşılamak için hazırlanan, etkinlik bilgilerinize göre kişiselleştirilen dijital karşılama panosu.',price:249},
+  {id:6,cat:'engagement',tag:'Nişan & Kına',name:'Kına & Nişan Seti',desc:'Nişan veya kına gecenizi tamamlamak için davetiye, masa isim kartı ve karşılama tasarımından oluşan uyumlu dijital set.',price:549},
+  {id:7,cat:'engagement',tag:'Nişan & Kına',name:'Masa İsim Kartları',desc:'Misafirlerinize özel isimlerle hazırlanan, masa düzeninizi tamamlayan zarif dijital isim kartları.',price:199},
+  {id:8,cat:'birthday',tag:'Doğum Günü',name:'Doğum Günü Davetiyesi',desc:'İsim, yaş, tarih, saat ve etkinlik bilgilerinize göre kişiselleştirilen, şık dijital doğum günü davetiyesi.',price:249,image:'Nevarisse Urunler/dogum-gunu-davetiye.svg'},
+  {id:9,cat:'birthday',tag:'Doğum Günü',name:'Doğum Günü Koleksiyonu',desc:'Doğum günü kutlamanızı bir bütün halinde tamamlayan davetiye, menü ve karşılama tasarımlarından oluşan dijital koleksiyon.',price:449},
+  {id:10,cat:'baby',tag:'Bebek Partisi',name:'Baby Shower Davetiyesi',desc:'İsim, tarih, saat ve etkinlik bilgilerinize göre kişiselleştirilen, zarif dijital baby shower davetiyesi.',price:249,image:BABY_SHOWER_IMAGE},
+  {id:11,cat:'baby',tag:'Bebek Partisi',name:'Baby Shower Oyun Kartları',desc:'Baby shower kutlamasında misafirlerinizle oynayabileceğiniz, etkinliğinize uyumlu dijital oyun kartları.',price:199},
+  {id:12,cat:'baby',tag:'Bebek Partisi',name:'Baby Shower Karşılama Panosu',desc:'Baby shower girişinde misafirlerinizi karşılamak için hazırlanan, etkinlik bilgilerinize göre kişiselleştirilen dijital karşılama panosu.',price:249,image:'Nevarisse Urunler/baby-shower-karsilama-panosu.png'}
 ];
 
 let cart = JSON.parse(localStorage.getItem('nevarisse_cart') || '[]');
@@ -911,7 +910,7 @@ function renderProducts(filter='all'){
     <article class="product" data-category="${p.cat}">
       <div class="product-art" role="button" tabindex="0" aria-label="${p.name} ürün detayını aç" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct(${p.id})}">
         ${index<6 ? '<span class="new-tag">YENİ</span>' : ''}
-        ${(p.image || ({2:'Nevarisse Urunler/romantik-davetiye.svg',10:'Nevarisse Urunler/cicekli-davetiye.svg'}[p.id])) ? `<img class="product-image" src="${p.image || ({2:'Nevarisse Urunler/romantik-davetiye.svg',10:'Nevarisse Urunler/cicekli-davetiye.svg'}[p.id])}" alt="${p.name}" loading="lazy">` : art(p.name)}
+        ${(p.image || ({2:'Nevarisse Urunler/romantik-davetiye.svg'}[p.id])) ? `<img class="product-image" src="${p.image || ({2:'Nevarisse Urunler/romantik-davetiye.svg'}[p.id])}" alt="${p.name}" loading="lazy">` : art(p.name)}
       </div>
       <div class="product-body">
         <div class="product-tag">${p.tag}</div>
@@ -1042,7 +1041,7 @@ function closeCheckout(){
 function openProduct(id){
   const p=products.find(item=>item.id===id);
   if(!p)return;
-  const image=p.image || ({2:'Nevarisse Urunler/romantik-davetiye.svg',10:'Nevarisse Urunler/cicekli-davetiye.svg'}[p.id]);
+  const image=p.image || ({2:'Nevarisse Urunler/romantik-davetiye.svg'}[p.id]);
   document.getElementById('productModalContent').innerHTML=`
     <div class="modal-top"><div><div class="eyebrow">${p.tag}</div><h2>${p.name}</h2></div><button class="close" onclick="closeProduct()" aria-label="Kapat">×</button></div>
     <div class="product-preview">${image ? `<img src="${image}" alt="${p.name}">` : art(p.name)}</div>
@@ -1078,7 +1077,7 @@ document.querySelectorAll('.filter').forEach(btn=>{
 
 const categoryFilters={
   '#dugun':'wedding', '#nisan':'engagement', '#dogum':'birthday',
-  '#baby':'baby', '#davetiyeler':'all', '#duvar-kagitlari':'wallpaper'
+  '#baby':'baby'
 };
 document.querySelectorAll('a[href]').forEach(link=>{
   const filter=categoryFilters[link.getAttribute('href')];
