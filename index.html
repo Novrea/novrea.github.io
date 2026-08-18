@@ -622,7 +622,7 @@
         <a href="#nisan">Nişan & Kına</a>
         <a href="#dogum">Doğum Günü</a>
         <a href="#baby">Bebek Partisi</a>
-        <a href="#diger">Diğer Ürünler</a>
+        <a href="#duvar-kagitlari">Duvar Kağıtları</a>
         <a href="#paketler">Paketler</a>
         <a href="#iletisim">İletişim</a>
       </nav>
@@ -665,6 +665,7 @@
       <a class="category" href="#dogum"><div class="category-icon">🎂</div><div><strong>DOĞUM GÜNÜ</strong><span>Doğum günü tasarımları</span></div></a>
       <a class="category" href="#baby"><div class="category-icon">🍼</div><div><strong>BEBEK PARTİSİ</strong><span>Baby shower ürünleri</span></div></a>
       <a class="category" href="#davetiyeler"><div class="category-icon">💌</div><div><strong>DAVETİYE</strong><span>Davetiye koleksiyonu</span></div></a>
+      <a class="category" href="#duvar-kagitlari"><div class="category-icon">📱</div><div><strong>DUVAR KAĞITLARI</strong><span>PC & telefon tasarımları</span></div></a>
       <a class="category" href="#paketler"><div class="category-icon">🎁</div><div><strong>PAKETLER</strong><span>Avantajlı paketler</span></div></a>
     </div>
 
@@ -680,6 +681,7 @@
         <button class="filter" data-filter="engagement">Nişan & Kına</button>
         <button class="filter" data-filter="birthday">Doğum Günü</button>
         <button class="filter" data-filter="baby">Bebek Partisi</button>
+        <button class="filter" data-filter="wallpaper">Duvar Kağıtları</button>
         <button class="filter" data-filter="other">Diğer Ürünler</button>
       </div>
 
@@ -854,13 +856,13 @@
         <div><div class="eyebrow">Order</div><h2>Sipariş bilgileri</h2></div>
         <button class="close" onclick="closeCheckout()">×</button>
       </div>
-      <div class="notice">Formu tamamladığınızda sipariş detaylarınız e-posta uygulamanızda hazır bir taslak olarak açılır. Göndermeden önce bilgileri kontrol edebilirsiniz.</div>
+      <div class="notice">Bilgilerinizi doldurduktan sonra güvenli ödeme için Shopier sayfasına yönlendirileceksiniz.</div>
       <form id="orderForm" class="form-grid">
         <div class="field"><label>AD SOYAD</label><input id="name" required placeholder="Adınız Soyadınız"></div>
         <div class="field"><label>E-POSTA</label><input id="email" type="email" required placeholder="ornek@mail.com"></div>
         <div class="field full"><label>ETKİNLİK BİLGİLERİ</label><textarea id="details" required placeholder="Örn: Elif & Mert, 12 Eylül 2026, İstanbul..."></textarea></div>
         <div class="field full"><label>EK NOT</label><textarea id="note" placeholder="Renk, yazı tipi veya özel isteğiniz..."></textarea></div>
-        <div class="field full"><button class="submit" type="submit">SİPARİŞ TALEBİ OLUŞTUR</button></div>
+        <div class="field full"><button class="submit" type="submit">ÖDEMEYE GEÇ (SHOPIER)</button></div>
       </form>
     </div>
   </div>
@@ -871,12 +873,13 @@
   </div>
 
 <script>
+const mainShopierStoreUrl = "https://www.shopier.com/Nevarisse";
 const products = [
   {id:1,cat:'wedding',tag:'Düğün',name:'Ece & Harun Gri Düğün Davetiyesi',desc:'Grafit gri ve platin detaylı, zarif dijital düğün davetiyesi.',price:249,image:'Nevarisse Urunler/zeynep-emir-siyah-altin-davetiye-onizleme.svg'},
   {id:2,cat:'wedding',tag:'Düğün',name:'Minimal Düğün Davetiye Seti',desc:'Davetiye, RSVP ve detay kartlarından oluşan sade set.',price:399},
-  {id:3,cat:'other',tag:'Diğer Ürünler',name:'Lila Dalga Duvar Kağıdı',desc:'Yumuşak lila tonlarında estetik dijital duvar kağıdı.',price:149,image:'Nevarisse Urunler/lila-dalga-duvar-kagidi.svg'},
+  {id:3,cat:'wallpaper',tag:'Duvar Kağıdı',name:'Lila Dalga Duvar Kağıdı',desc:'Yumuşak lila tonlarında estetik dijital duvar kağıdı.',price:149,image:'Nevarisse Urunler/lila-dalga-duvar-kagidi.svg'},
   {id:4,cat:'wedding',tag:'Düğün',name:'Zarif Karşılama Panosu',desc:'Düğün girişinde kullanılmak üzere hazırlanan zarif tasarım.',price:179},
-  {id:5,cat:'other',tag:'Diğer Ürünler',name:'Pembe Bloom Duvar Kağıdı',desc:'Pastel pembe tonlarında modern ve romantik duvar kağıdı.',price:99,image:'Nevarisse Urunler/pembe-bloom-duvar-kagidi.svg'},
+  {id:5,cat:'wallpaper',tag:'Duvar Kağıdı',name:'Pembe Bloom Duvar Kağıdı',desc:'Pastel pembe tonlarında modern ve romantik duvar kağıdı.',price:99,image:'Nevarisse Urunler/pembe-bloom-duvar-kagidi.svg'},
   {id:6,cat:'engagement',tag:'Nişan & Kına',name:'Kına Gecesi Seti',desc:'Davetiye, masa kartı ve karşılama tasarımından oluşan set.',price:449},
   {id:7,cat:'engagement',tag:'Nişan & Kına',name:'Masa İsim Kartları Seti',desc:'Misafir masaları için zarif isim kartı seti.',price:129},
   {id:8,cat:'birthday',tag:'Doğum Günü',name:'Doğum Günü Davetiyesi',desc:'Neşeli ve kişiselleştirilebilir dijital doğum günü davetiyesi.',price:199,image:'Nevarisse Urunler/dogum-gunu-davetiye.svg'},
@@ -1075,7 +1078,7 @@ document.querySelectorAll('.filter').forEach(btn=>{
 
 const categoryFilters={
   '#dugun':'wedding', '#nisan':'engagement', '#dogum':'birthday',
-  '#baby':'baby', '#davetiyeler':'all'
+  '#baby':'baby', '#davetiyeler':'all', '#duvar-kagitlari':'wallpaper'
 };
 document.querySelectorAll('a[href]').forEach(link=>{
   const filter=categoryFilters[link.getAttribute('href')];
@@ -1089,35 +1092,7 @@ document.querySelectorAll('a[href]').forEach(link=>{
 
 document.getElementById('orderForm').addEventListener('submit',e=>{
   e.preventDefault();
-
-  const items=cart.map(i=>{
-    const p=getCartProduct(i);
-    return `${p.name} x${i.qty}`;
-  }).join(', ');
-
-  const total=cart.reduce((s,i)=>{
-    const p=getCartProduct(i);
-    return s+p.price*i.qty;
-  },0);
-
-  const subject=encodeURIComponent(`Yeni sipariş talebi — ${document.getElementById('name').value}`);
-  const body=encodeURIComponent([
-    `Ürünler: ${items}`,
-    `Toplam: ${total.toLocaleString('tr-TR')} TL`,
-    '',
-    `Ad Soyad: ${document.getElementById('name').value}`,
-    `E-posta: ${document.getElementById('email').value}`,
-    `Etkinlik bilgileri: ${document.getElementById('details').value}`,
-    `Ek not: ${document.getElementById('note').value}`
-  ].join('\n'));
-  window.location.href=`mailto:nevarisse.tasarim@gmail.com?subject=${subject}&body=${body}`;
-
-  alert(
-    `Sipariş talebiniz hazırlandı!\n\n` +
-    `Ürünler: ${items}\n` +
-    `Toplam: ${total.toLocaleString('tr-TR')} TL\n\n` +
-    `Müşteri bilgileriniz kaydedilmek üzere hazırlandı.`
-  );
+  window.location.href = mainShopierStoreUrl;
 });
 
 renderProducts();
