@@ -341,6 +341,7 @@
       background:var(--gold);color:#fff;
       padding:4px 6px;font:8px Arial,sans-serif;
       letter-spacing:1px;
+      z-index:2;
     }
     .product-body{padding:10px 11px 11px}
     .product-tag{
@@ -386,7 +387,7 @@
 
     /* GÜVEN ŞERİDİ */
     .features{
-      margin:0 4.2% 15px;
+      margin:20px 4.2% 15px;
       background:#f4efe9;
       display:grid;
       grid-template-columns:repeat(5,1fr);
@@ -587,13 +588,11 @@
     }
     .search-panel.open{transform:translateX(0)}
     .search-results{margin-top:18px;display:grid;gap:8px}
-    .search-result{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+    .search-result{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;cursor:pointer}
     .search-result strong{font-size:12px}.search-result span{display:block;font-size:10px;color:var(--muted);margin-top:3px}
     .legal{max-width:900px;margin:0 auto;padding:45px 24px}
     .legal h2{font:500 30px "Cormorant Garamond",serif;letter-spacing:2px;margin-bottom:14px}
     .legal p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:12px}
-    .custom-intro{letter-spacing:.2px}
-    .custom-intro strong{color:var(--gold)}
     .package-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 4.2%}
     .package-card{border:1px solid var(--line);background:#fff;padding:20px;box-shadow:0 5px 16px rgba(63,45,32,.05)}
     .package-card h3{font:500 23px "Cormorant Garamond",serif;margin-bottom:7px}
@@ -687,13 +686,6 @@
       <div class="product-grid" id="productGrid"></div>
     </section>
 
-    <section class="shop" id="diger" style="padding-top:10px">
-      <div class="section-title">
-        <h2>Nevarisse Dokunuşu</h2>
-        <div class="ornament">✦</div>
-      </div>
-    </section>
-
     <div class="features">
       <div class="feature"><div class="feature-icon">✉</div><div><strong>DİJİTAL TESLİMAT</strong><span>Tasarımınız e-posta ile iletilir</span></div></div>
       <div class="feature"><div class="feature-icon">♧</div><div><strong>KİŞİSELLEŞTİRİLİR</strong><span>İsim, tarih ve bilgilere göre özel</span></div></div>
@@ -764,6 +756,7 @@
         <details><summary>Ürünler nasıl teslim edilir?</summary><p>Kargo gönderimi yoktur. Tasarımınız dijital olarak e-posta ile iletilir.</p></details>
       </div>
     </section>
+    
     <section class="about" id="iletisim" aria-labelledby="contact-title">
       <h2 id="contact-title">İLETİŞİM</h2>
       <p>Sipariş öncesi aklınıza takılan her şey için bize yazın. Tasarımınızı birlikte netleştirelim.</p>
@@ -775,11 +768,13 @@
       <p>Nevarisse, sipariş oluşturma sırasında paylaşılan ad, e-posta ve etkinlik bilgilerini siparişi hazırlamak, müşteriyle iletişim kurmak ve dijital teslimatı gerçekleştirmek amacıyla kullanır.</p>
       <p>Ödeme ve sipariş altyapısı kurulurken kullanılacak hizmet sağlayıcıların kendi gizlilik ve veri işleme koşulları ayrıca geçerli olabilir.</p>
     </section>
+    
     <section class="legal" id="kosullar">
       <h2>Kullanım Koşulları</h2>
       <p>Nevarisse ürünleri dijital tasarım ürünleridir. Ürün açıklamalarında belirtilen kişiselleştirme kapsamı siparişe göre uygulanır.</p>
       <p>Tasarımın kişiselleştirilmesi için müşterinin verdiği bilgilerin doğru ve eksiksiz olması gerekir. Nihai teslim öncesi müşteri tarafından kontrol edilmesi önerilir.</p>
     </section>
+    
     <section class="legal" id="iade">
       <h2>İade / İptal Bilgilendirmesi</h2>
       <p>Dijital ürünlerde iade ve iptal koşulları ürünün hazırlanma ve teslim durumuna göre değerlendirilir. Satın alma öncesinde ürün açıklamasını ve teslim koşullarını inceleyiniz.</p>
@@ -805,7 +800,7 @@
       <h4>ALIŞVERİŞ</h4>
       <a href="#urunler">Tüm Ürünler</a>
       <a href="#paketler">Paketler</a>
-            <a href="#urunler">✨ Kişiye Özel Tasarımlar</a>
+      <a href="#urunler">✨ Kişiye Özel Tasarımlar</a>
       <a href="#gizlilik">Gizlilik</a>
       <a href="#kosullar">Kullanım Koşulları</a>
       <a href="#iade">İade / İptal</a>
@@ -818,14 +813,13 @@
     <div class="copyright">© 2026 Nevarisse · Tüm hakları saklıdır.</div>
   </footer>
 
-
   <div class="search-panel" id="searchPanel">
     <div class="modal-top"><h2>Ürün Ara</h2><button class="close" onclick="closeSearch()">×</button></div>
     <input id="searchInput" type="search" placeholder="Örn. davetiye, düğün..." oninput="runSearch()">
     <div class="search-results" id="searchResults"></div>
   </div>
 
-  <div class="modal" id="accountModal">
+  <div class="modal" id="accountModal" onclick="if(event.target===this)closeAccount()">
     <div class="modal-card">
       <div class="modal-top"><div><div class="eyebrow">Nevarisse</div><h2>Hesabım</h2></div><button class="close" onclick="closeAccount()">×</button></div>
       <p class="account-note">Şimdilik üyelik gerektirmeden alışveriş yapabilirsiniz. Sipariş geçmişi ve hesap sistemi, gerçek ödeme altyapısı kurulduğunda ayrıca eklenebilir.</p>
@@ -849,7 +843,7 @@
   </div>
 
   <!-- SİPARİŞ -->
-  <div class="modal" id="checkoutModal">
+  <div class="modal" id="checkoutModal" onclick="if(event.target===this)closeCheckout()">
     <div class="modal-card">
       <div class="modal-top">
         <div><div class="eyebrow">Order</div><h2>Sipariş bilgileri</h2></div>
@@ -877,7 +871,7 @@ const BABY_SHOWER_IMAGE = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d
 
 const products = [
   {id:1,cat:'wedding',tag:'Düğün',name:'Gri & Platin Düğün Davetiyesi',desc:'Grafit gri ve platin detaylarıyla hazırlanmış, isim ve etkinlik bilgilerinize göre kişiselleştirilen dijital düğün davetiyesi.',price:299,image:'Nevarisse Urunler/zeynep-emir-siyah-altin-davetiye-onizleme.svg'},
-  {id:2,cat:'wedding',tag:'Düğün',name:'Düğün Davetiye Seti',desc:'Düğün davetiyenizi tamamlayan davetiye, RSVP ve etkinlik detay kartlarından oluşan uyumlu dijital set.',price:549},
+  {id:2,cat:'wedding',tag:'Düğün',name:'Düğün Davetiye Seti',desc:'Düğün davetiyenizi tamamlayan davetiye, RSVP ve etkinlik detay kartlarından oluşan uyumlu dijital set.',price:549,image:'Nevarisse Urunler/romantik-davetiye.svg'},
   {id:4,cat:'wedding',tag:'Düğün',name:'Düğün Karşılama Panosu',desc:'Düğün girişinde misafirlerinizi karşılamak için hazırlanan, etkinlik bilgilerinize göre kişiselleştirilen dijital karşılama panosu.',price:249},
   {id:6,cat:'engagement',tag:'Nişan & Kına',name:'Kına & Nişan Seti',desc:'Nişan veya kına gecenizi tamamlamak için davetiye, masa isim kartı ve karşılama tasarımından oluşan uyumlu dijital set.',price:549},
   {id:7,cat:'engagement',tag:'Nişan & Kına',name:'Masa İsim Kartları',desc:'Misafirlerinize özel isimlerle hazırlanan, masa düzeninizi tamamlayan zarif dijital isim kartları.',price:199},
@@ -902,6 +896,11 @@ function art(name){
   </div></div>`;
 }
 
+function handleImageError(img, name) {
+  const container = img.parentElement;
+  container.innerHTML = art(name);
+}
+
 function renderProducts(filter='all'){
   const grid=document.getElementById('productGrid');
   const list=products.filter(p=>filter==='all'||p.cat===filter);
@@ -910,7 +909,7 @@ function renderProducts(filter='all'){
     <article class="product" data-category="${p.cat}">
       <div class="product-art" role="button" tabindex="0" aria-label="${p.name} ürün detayını aç" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct(${p.id})}">
         ${index<6 ? '<span class="new-tag">YENİ</span>' : ''}
-        ${(p.image || ({2:'Nevarisse Urunler/romantik-davetiye.svg'}[p.id])) ? `<img class="product-image" src="${p.image || ({2:'Nevarisse Urunler/romantik-davetiye.svg'}[p.id])}" alt="${p.name}" loading="lazy">` : art(p.name)}
+        ${p.image ? `<img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy" onerror="handleImageError(this, '${p.name.replace(/'/g, "\\'")}')">` : art(p.name)}
       </div>
       <div class="product-body">
         <div class="product-tag">${p.tag}</div>
@@ -918,17 +917,16 @@ function renderProducts(filter='all'){
         <p>${p.desc}</p>
         <div class="product-foot">
           <span class="price">${p.price.toLocaleString('tr-TR')} TL</span>
-          <button class="add" onclick="addToCart(${p.id})" aria-label="Sepete ekle">♧</button>
+          <button class="add" onclick="event.stopPropagation();addToCart(${p.id})" aria-label="Sepete ekle">♧</button>
         </div>
       </div>
     </article>
   `).join('');
 }
 
-
 function addPackageToCart(name,price){
   const packageId = 'pkg-' + name.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/gi,'-');
-  const found=cart.find(x=>x.id===packageId);
+  const found=cart.find(x=>String(x.id)===packageId);
   if(found) found.qty++;
   else {
     cart.push({id:packageId,qty:1,package:true,name:name,price:price});
@@ -938,7 +936,7 @@ function addPackageToCart(name,price){
 
 function getCartProduct(item){
   if(item.package) return {id:item.id,name:item.name,price:item.price,desc:'Nevarisse dijital tasarım paketi.'};
-  return products.find(x=>x.id===item.id);
+  return products.find(x=>String(x.id)===String(item.id)) || {id:item.id, name:'Ürün', price:0};
 }
 
 function openSearch(){
@@ -961,7 +959,7 @@ function save(){
 }
 
 function addToCart(id){
-  const found=cart.find(x=>x.id===id);
+  const found=cart.find(x=>String(x.id)===String(id));
   if(found) found.qty++;
   else cart.push({id,qty:1});
   save();
@@ -970,16 +968,16 @@ function addToCart(id){
 }
 
 function changeQty(id,delta){
-  const item=cart.find(x=>x.id===id);
+  const item=cart.find(x=>String(x.id)===String(id));
   if(!item)return;
   item.qty+=delta;
-  if(item.qty<=0) cart=cart.filter(x=>x.id!==id);
+  if(item.qty<=0) cart=cart.filter(x=>String(x.id)!==String(id));
   save();
   renderCart();
 }
 
 function removeItem(id){
-  cart=cart.filter(x=>x.id!==id);
+  cart=cart.filter(x=>String(x.id)!==String(id));
   save();
   renderCart();
 }
@@ -997,12 +995,12 @@ function renderCart(){
           <h4>${p.name}</h4>
           <p>${p.price.toLocaleString('tr-TR')} TL</p>
           <div class="qty">
-            <button onclick="changeQty(${p.id},-1)">−</button>
+            <button onclick="changeQty('${p.id}',-1)">−</button>
             <span>${item.qty}</span>
-            <button onclick="changeQty(${p.id},1)">+</button>
+            <button onclick="changeQty('${p.id}',1)">+</button>
           </div>
         </div>
-        <button class="remove" onclick="removeItem(${p.id})">Sil</button>
+        <button class="remove" onclick="removeItem('${p.id}')">Sil</button>
       </div>`;
     }).join('');
   }
@@ -1041,10 +1039,9 @@ function closeCheckout(){
 function openProduct(id){
   const p=products.find(item=>item.id===id);
   if(!p)return;
-  const image=p.image || ({2:'Nevarisse Urunler/romantik-davetiye.svg'}[p.id]);
   document.getElementById('productModalContent').innerHTML=`
     <div class="modal-top"><div><div class="eyebrow">${p.tag}</div><h2>${p.name}</h2></div><button class="close" onclick="closeProduct()" aria-label="Kapat">×</button></div>
-    <div class="product-preview">${image ? `<img src="${image}" alt="${p.name}">` : art(p.name)}</div>
+    <div class="product-preview">${p.image ? `<img src="${p.image}" alt="${p.name}" onerror="handleImageError(this, '${p.name.replace(/'/g, "\\'")}')">` : art(p.name)}</div>
     <div class="product-details"><p>${p.desc}</p><div class="product-foot"><span class="price">${p.price.toLocaleString('tr-TR')} TL</span><button class="hero-button" onclick="addToCart(${p.id});closeProduct()">SEPETE EKLE</button></div></div>`;
   document.getElementById('productModal').classList.add('open');
 }
@@ -1077,7 +1074,7 @@ document.querySelectorAll('.filter').forEach(btn=>{
 
 const categoryFilters={
   '#dugun':'wedding', '#nisan':'engagement', '#dogum':'birthday',
-  '#baby':'baby'
+  '#baby':'baby', '#urunler':'all'
 };
 document.querySelectorAll('a[href]').forEach(link=>{
   const filter=categoryFilters[link.getAttribute('href')];
